@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ▼ 家族のGoogleアカウント（Gmailアドレス）をここに並べてください
+    //   追加するときは , で区切って '...' を増やします
+    function isFamily() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'mmmm.ssor18@gmail.com',
+          'morita@house-dog.co.jp',
+          'ekusoyroakan@gmail.com'
+        ];
+    }
+
+
+    // わんこごとの手帳
+    match /dogs/{dogId} {
+      allow read, write: if isFamily();
+    }
+    // 保護者の連絡先（全頭共通）
+    match /shared/{docId} {
+      allow read, write: if isFamily();
+    }
+    // 写真（1枚 1MB 未満）
+    match /photos/{photoId} {
+      allow read, delete: if isFamily();
+      allow create, update: if isFamily()
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 1000000;
+    }
+  }
+}
