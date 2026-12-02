@@ -8,12 +8,10 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in [
-          'mmmm.ssor18@gmail.com',
-          'morita@house-dog.co.jp',
-          'ekusoyroakan@gmail.com'
+          'your.name@gmail.com',
+          'family@gmail.com'
         ];
     }
-
 
     // わんこごとの手帳
     match /dogs/{dogId} {
