@@ -11,37 +11,37 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="わんこ手帳">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Kosugi+Maru&family=Klee+One:wght@400;600&family=Yomogi&family=Hachi+Maru+Pop&family=Noto+Serif+JP:wght@400;700;900&display=swap">
 <style>
 /* VOICE: やさしく、きちんと。役所でもらう手帳のあたたかさ
    IDEA: 本物の「母子健康手帳」。表紙をめくると各ページ
    PICTURE: 表紙そのもの（色・写真・おなまえ）が最初の画面の主役
-   COLOUR and TYPE: 表紙色がアプリ全体の差し色に。Zen Maru Gothic
+   COLOUR and TYPE: 表紙色がアプリ全体の差し色に。字体は選択式（標準 Noto Sans JP）
    LAYOUT: 上にタブ（ページ見出し）、各ページは1列のカード */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#1b1916);--card:light-dark(#fff,#262320);--ink:light-dark(#3a2f25,#f1ebe3);--sub:light-dark(#7d6f62,#b9ada1);--line:light-dark(#eadfd2,#3a342e);--c:#c4925a;--cd:#7a4e24;--warn:#d0452f;--soon:#c27c00}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#1b1916);--card:light-dark(#fff,#262320);--ink:light-dark(#3a2f25,#f1ebe3);--sub:light-dark(#7d6f62,#b9ada1);--line:light-dark(#eadfd2,#3a342e);--c:#c4925a;--cd:#7a4e24;--on:#fff;--warn:#d0452f;--soon:#c27c00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font,"Noto Sans JP"),"Hiragino Sans","Yu Gothic",sans-serif;background-image:var(--bgpat,none);background-size:180px 180px;background-attachment:fixed;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
-header{background:var(--c);color:#fff;padding:14px max(4vw,14px) 0;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 var(--cd)}
+header{background:var(--hpat,none),var(--c);background-size:140px 140px;color:var(--on);padding:14px max(4vw,14px) 0;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 var(--cd)}
 .hd{display:flex;align-items:center;gap:10px;max-width:1000px;margin:0 auto}
 .hd h1{font-size:19px;margin:0;font-weight:900;flex:1;text-shadow:0 1px 0 rgba(0,0,0,.15)}
-#st{font-size:13px;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:99px;white-space:nowrap}
+#st{font-size:13px;background:color-mix(in srgb,var(--on) 20%,transparent);padding:3px 10px;border-radius:99px;white-space:nowrap}
 #st.err{background:#fff;color:var(--warn)}
 .dogs{display:flex;gap:8px;overflow-x:auto;max-width:1000px;margin:10px auto 0;scrollbar-width:none;padding:2px}
-.dog{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border-radius:99px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:#fff;font-weight:700;cursor:pointer}
+.dog{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border-radius:99px;border:2px solid color-mix(in srgb,var(--on) 55%,transparent);background:color-mix(in srgb,var(--on) 15%,transparent);color:var(--on);font-weight:700;cursor:pointer}
 .dog[aria-pressed=true]{background:#fff;color:var(--cd);border-color:#fff}
 .dog .av{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #fff;flex:none}
 .dog .av img{width:100%;height:100%;object-fit:cover;display:block}
 .dog .dn{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dog.add2{padding:4px 14px;border-style:dashed}
 nav{display:flex;gap:4px;overflow-x:auto;max-width:1000px;margin:10px auto 0;scrollbar-width:none}
-nav a{flex:none;color:#fff;text-decoration:none;padding:9px 14px 10px;border-radius:10px 10px 0 0;font-weight:700;font-size:15px;opacity:.9}
+nav a{flex:none;color:var(--on);text-decoration:none;padding:9px 14px 10px;border-radius:10px 10px 0 0;font-weight:700;font-size:15px;opacity:.9}
 nav a.on{background:var(--bg);color:var(--cd);opacity:1}
 main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 section[hidden]{display:none}
 h2{font-size:24px;margin:4px 0 16px;color:var(--cd);font-weight:900}
-:root[data-theme=dark] h2,:root:not([data-theme=light]) h2{color:light-dark(var(--cd),var(--c))}
+h2{color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff))}
 h3{font-size:17px;margin:22px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px 14px}
@@ -59,7 +59,7 @@ textarea{min-height:76px;resize:vertical}
 .coverwrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
 .book{container-type:inline-size;position:relative;aspect-ratio:105/148;width:100%;background:var(--c);border-radius:5px 12px 12px 5px;padding:8% 8% 8% 15%;display:flex;flex-direction:column;box-shadow:0 14px 30px -12px rgba(60,35,10,.55),inset -3px 0 0 rgba(255,255,255,.15);transition:background .4s}
 .book::before{content:"";position:absolute;inset:0 auto 0 0;width:8%;background:linear-gradient(90deg,var(--cd),color-mix(in srgb,var(--cd) 70%,#fff));border-radius:5px 0 0 5px}
-.book .ttl{color:#fff;text-align:center;font-weight:900;font-size:12.5cqw;letter-spacing:.04em;line-height:1.15;padding:2.6cqw 0 3cqw;border-top:1.6cqw double #fff;border-bottom:1cqw solid #fff;margin-bottom:5cqw;white-space:nowrap}
+.book .ttl{color:var(--on);border-color:var(--on)!important;text-align:center;font-weight:900;font-size:12.5cqw;letter-spacing:.04em;line-height:1.15;padding:2.6cqw 0 3cqw;border-top:1.6cqw double #fff;border-bottom:1cqw solid #fff;margin-bottom:5cqw;white-space:nowrap}
 .ph{aspect-ratio:1;background:#fff;padding:2.4cqw;border-radius:2cqw;cursor:pointer;border:0;width:100%;display:block}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1cqw}
 .ph .empty{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:2cqw;background:light-dark(#f4ede4,#f4ede4);color:#9b8a78;font-size:5cqw;border-radius:1cqw}
@@ -104,7 +104,17 @@ th{font-size:13px;color:var(--sub)}
 #login h1{font-size:24px;margin:6px 0 8px;color:var(--cd)}
 #login p{margin:0 0 18px;color:var(--sub);font-size:15px}
 #login .err{color:var(--warn);font-weight:700;margin-top:14px}
-.out{background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:99px;padding:4px 12px;min-height:32px;font-size:13px;cursor:pointer;white-space:nowrap}
+.out{background:color-mix(in srgb,var(--on) 20%,transparent);color:var(--on);border:0;border-radius:99px;padding:4px 12px;min-height:32px;font-size:13px;cursor:pointer;white-space:nowrap}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.fonts button{min-height:56px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:left;line-height:1.3}
+.fonts button b{display:block;font-size:18px;font-weight:700}
+.fonts button small{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--sub)}
+.fonts button[aria-pressed=true]{border-color:var(--cd);box-shadow:0 0 0 2px var(--cd)}
+.stk{position:absolute;right:-4cqw;top:26cqw;width:32cqw;height:32cqw;transform:rotate(9deg);filter:drop-shadow(0 1.2cqw 1cqw rgba(0,0,0,.28));pointer-events:none;z-index:2}
+.stk svg{width:100%;height:100%;display:block}
+.season{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.season .ic{width:56px;height:56px;flex:none}
+.danger{border-color:color-mix(in srgb,var(--warn) 35%,var(--line))}
 @media(max-width:700px){.coverwrap{grid-template-columns:minmax(0,1fr)}.book{max-width:330px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.book{transition:none}}
 </style>
@@ -114,7 +124,7 @@ th{font-size:13px;color:var(--sub)}
   <div class="hd"><h1 id="appname">わんこの母子手帳</h1><span id="st">読み込み中…</span><button type="button" class="out" data-act="signout">ログアウト</button></div>
   <div id="dogs" class="dogs" aria-label="わんこを切りかえ"></div>
   <nav id="nav">
-    <a href="#cover">表紙</a><a href="#profile">じこしょうかい</a><a href="#owner">保護者</a><a href="#care">病院・トリミング</a><a href="#food">ごはん・お薬</a><a href="#docs">証明書・診察券</a><a href="#insurance">ペット保険</a><a href="#log">きろく</a>
+    <a href="#cover">表紙</a><a href="#profile">自己紹介</a><a href="#owner">保護者</a><a href="#care">病院・トリミング</a><a href="#food">ごはん・お薬</a><a href="#docs">証明書・診察券</a><a href="#insurance">ペット保険</a><a href="#log">きろく</a>
   </nav>
 </header>
 <main>
@@ -149,13 +159,54 @@ const fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:pe
 {
 const COLORS=[
  {k:'brown',n:'ブラウン',c:'#c4925a',d:'#7a4e24'},
+ {k:'yellow',n:'イエロー',c:'#f4d35e',d:'#866400',on:'#4a3800'},
  {k:'blue',n:'ブルー',c:'#7cc0ea',d:'#1f78b8'},
  {k:'pink',n:'ピンク',c:'#eea2c6',d:'#bd427c'},
  {k:'green',n:'グリーン',c:'#b4d585',d:'#5b8a26'},
  {k:'orange',n:'オレンジ',c:'#f3aa78',d:'#c4561a'},
- {k:'lavender',n:'ラベンダー',c:'#bba7e0',d:'#6a52a8'}];
+ {k:'lavender',n:'ラベンダー',c:'#bba7e0',d:'#6a52a8'},
+ {k:'navy',n:'ネイビー',c:'#2e4a7d',d:'#1b2d50'}];
 const INS_URL='https://mypage.ipet-ins.com/login/';
-const DEF=id=>({id,created:Date.now(),cover:{color:'brown',photo:null},profile:{},food:{},ins:{url:INS_URL,photos:[]},places:[],meds:[],docs:[],weights:[],visits:[]});
+const DEF=id=>({id,created:Date.now(),cover:{color:'brown',photo:null,font:'Noto Sans JP',season:'auto'},profile:{},food:{},ins:{url:INS_URL,photos:[]},places:[],meds:[],docs:[],weights:[],visits:[]});
+const FONTS=[
+ {k:'Noto Sans JP',n:'標準（ゴシック）'},{k:'Zen Maru Gothic',n:'まるゴシック'},{k:'M PLUS Rounded 1c',n:'まるっこい'},{k:'Kosugi Maru',n:'やさしい丸文字'},
+ {k:'Klee One',n:'手書き風'},{k:'Yomogi',n:'ゆるい手書き'},{k:'Hachi Maru Pop',n:'ポップ'},{k:'Noto Serif JP',n:'明朝'}];
+/* ---------- 季節のイラスト ---------- */
+const star=(cx,cy,n,ro,ri,rot=-90)=>Array.from({length:n*2},(_,i)=>{const r=i%2?ri:ro,a=(rot+i*180/n)*Math.PI/180;return `${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`}).join(' ');
+const flower=(cx,cy,r,c,cc)=>[0,72,144,216,288].map(a=>{const t=(a-90)*Math.PI/180;return `<circle cx="${(cx+r*Math.cos(t)).toFixed(1)}" cy="${(cy+r*Math.sin(t)).toFixed(1)}" r="${r}" fill="${c}"/>`}).join('')+`<circle cx="${cx}" cy="${cy}" r="${r*.7}" fill="${cc}"/>`;
+const petal=(cx,cy,s,rot,c)=>`<path transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})" d="M0 0C-9-12-7-24 0-28l3 4 3-4C13-24 11-12 0 0Z" fill="${c}"/>`;
+const sakura=(cx,cy,s)=>[0,72,144,216,288].map(a=>petal(cx,cy,s,a,'#f7b3c7')).join('')+`<circle cx="${cx}" cy="${cy}" r="${5*s}" fill="#e2668f"/>`;
+const SEASONS=[
+ {n:'お正月',stk:`<rect x="16" y="78" width="68" height="14" rx="3" fill="#c9302c"/><rect x="22" y="84" width="56" height="8" fill="#a52420"/><ellipse cx="50" cy="70" rx="34" ry="13" fill="#fff" stroke="#e6dccd" stroke-width="2"/><ellipse cx="50" cy="52" rx="25" ry="12" fill="#fff" stroke="#e6dccd" stroke-width="2"/><circle cx="50" cy="35" r="10" fill="#f39c12"/><path d="M50 26q7-8 14-3-7 5-14 3z" fill="#3e8e41"/>`,
+  mot:flower(20,20,5,'#e0566f','#ffd27a')+flower(70,65,4,'#f08aa0','#ffd27a')},
+ {n:'節分',stk:`<path d="M18 44h64l-7 46H25z" fill="#d9a865" stroke="#9c6b34" stroke-width="3" stroke-linejoin="round"/><path d="M16 44h68" stroke="#9c6b34" stroke-width="6" stroke-linecap="round"/>${[[30,38],[40,34],[50,37],[60,33],[70,38],[45,28],[57,27]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="5" fill="#f1d391" stroke="#c9a058"/>`).join('')}<text x="50" y="78" font-size="24" font-weight="700" text-anchor="middle" fill="#7a3e12" font-family="serif">福</text>`,
+  mot:`<ellipse cx="20" cy="20" rx="5" ry="4" fill="#e9c98a"/><ellipse cx="70" cy="60" rx="5" ry="4" fill="#e9c98a"/>`+flower(65,18,4,'#f29bb0','#ffd27a')},
+ {n:'ひなまつり',stk:`<path d="M50 62l36 13-36 13-36-13z" fill="#7fb069"/><path d="M50 50l36 13-36 13-36-13z" fill="#fff" stroke="#e8dfd2"/><path d="M50 38l36 13-36 13-36-13z" fill="#f4a3bf"/>${flower(72,24,6,'#f48fb1','#fff3b0')}${flower(58,14,4,'#f8bbd0','#fff3b0')}`,
+  mot:flower(22,22,5,'#f48fb1','#fff3b0')+flower(72,66,4,'#f8bbd0','#fff3b0')},
+ {n:'お花見',stk:`<path d="M8 88Q40 60 92 40" stroke="#7a5236" stroke-width="5" fill="none" stroke-linecap="round"/>${sakura(36,55,1)}${sakura(70,35,.85)}${sakura(78,70,.6)}`,
+  mot:petal(20,26,.6,30,'#f7b3c7')+petal(70,70,.5,-40,'#f9c7d5')},
+ {n:'こどもの日',stk:`<path d="M14 6v90" stroke="#8d6e4f" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="6" r="5" fill="#f2c14e"/><path d="M16 16h56l14-9v28l-14-9H16q-4-5 0-10z" fill="#e53935"/><circle cx="26" cy="21" r="4.5" fill="#fff"/><circle cx="26" cy="21" r="2" fill="#222"/><path d="M16 46h46l12-8v24l-12-8H16q-4-4 0-8z" fill="#1e6fd9"/><circle cx="25" cy="50" r="4" fill="#fff"/><circle cx="25" cy="50" r="1.8" fill="#222"/><path d="M40 21q5 4 10 0M54 21q5 4 10 0M38 50q5 4 10 0M51 50q5 4 10 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`,
+  mot:`<g fill="#a9d3f5"><circle cx="18" cy="24" r="6"/><circle cx="26" cy="20" r="8"/><circle cx="34" cy="24" r="6"/></g><g fill="#c7e3f8"><circle cx="64" cy="66" r="5"/><circle cx="71" cy="62" r="7"/><circle cx="78" cy="66" r="5"/></g>`},
+ {n:'つゆ',stk:`<ellipse cx="74" cy="78" rx="18" ry="9" transform="rotate(-30 74 78)" fill="#5c9e4a"/><ellipse cx="26" cy="80" rx="16" ry="8" transform="rotate(30 26 80)" fill="#6cae58"/>${[[50,40],[38,50],[62,50],[44,62],[58,63],[50,52],[36,36],[64,36],[50,28]].map(([x,y],i)=>`<g transform="translate(${x} ${y})">${[0,90,180,270].map(a=>`<ellipse cx="0" cy="-4" rx="3.6" ry="4.6" transform="rotate(${a})" fill="${['#8e7cc3','#6fa8dc','#b4a7d6'][i%3]}"/>`).join('')}<circle r="1.6" fill="#fff"/></g>`).join('')}`,
+  mot:`<path d="M20 12q6 10 0 14-6-4 0-14z" fill="#7fb3e0"/><path d="M68 56q6 10 0 14-6-4 0-14z" fill="#9cc6ea"/>`},
+ {n:'七夕',stk:`<path d="M20 96Q28 50 56 6" stroke="#4f8a3a" stroke-width="5" fill="none" stroke-linecap="round"/>${[[30,60,-30],[42,36,-40],[50,20,-50]].map(([x,y,r])=>`<ellipse cx="${x+10}" cy="${y}" rx="14" ry="4" transform="rotate(${r} ${x} ${y})" fill="#6fae4f"/>`).join('')}<rect x="54" y="38" width="10" height="26" rx="1" fill="#f06292" transform="rotate(6 59 38)"/><rect x="70" y="24" width="10" height="26" rx="1" fill="#ffd54f" transform="rotate(-4 75 24)"/><rect x="36" y="66" width="10" height="24" rx="1" fill="#4fc3f7" transform="rotate(8 41 66)"/><polygon points="${star(80,74,5,9,4)}" fill="#ffd54f"/>`,
+  mot:`<polygon points="${star(20,20,5,7,3)}" fill="#ffd54f"/><polygon points="${star(70,66,5,5,2.2)}" fill="#fff0a8"/>`},
+ {n:'夏',stk:`<path d="M50 60v38" stroke="#4f8a3a" stroke-width="5"/><ellipse cx="62" cy="84" rx="12" ry="5" transform="rotate(-30 62 84)" fill="#6fae4f"/>${Array.from({length:14},(_,i)=>`<ellipse cx="50" cy="20" rx="7" ry="15" transform="rotate(${i*360/14} 50 42)" fill="#ffc928"/>`).join('')}<circle cx="50" cy="42" r="15" fill="#7b4a1e"/><circle cx="50" cy="42" r="10" fill="#5a3412"/>`,
+  mot:`<g stroke="#f7a440" stroke-width="2" stroke-linecap="round">${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<path d="M${(22+5*Math.cos(a)).toFixed(1)} ${(22+5*Math.sin(a)).toFixed(1)}L${(22+11*Math.cos(a)).toFixed(1)} ${(22+11*Math.sin(a)).toFixed(1)}"/>`}).join('')}</g><circle cx="70" cy="66" r="3" fill="#f78fb3"/>`},
+ {n:'お月見',stk:`<circle cx="62" cy="34" r="26" fill="#ffe08a"/><circle cx="54" cy="28" r="4" fill="#f5cf6a"/><circle cx="68" cy="42" r="3" fill="#f5cf6a"/><path d="M14 98Q18 60 10 30M20 98Q26 66 30 40M26 98Q28 74 40 58" stroke="#c9a96e" stroke-width="2.5" fill="none"/><path d="M30 92h40l-4 6H34z" fill="#b5835a"/>${[[40,84],[50,84],[60,84],[45,75],[55,75],[50,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" stroke="#e5dccf"/>`).join('')}`,
+  mot:`<polygon points="${star(20,20,4,6,2)}" fill="#ffe08a"/><circle cx="70" cy="64" r="2.5" fill="#ffe08a"/>`},
+ {n:'ハロウィン',stk:`<path d="M50 30q2-12 10-14" stroke="#4f7a2f" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="62" rx="20" ry="28" fill="#f08a24"/><ellipse cx="66" cy="62" rx="20" ry="28" fill="#f08a24"/><ellipse cx="50" cy="62" rx="20" ry="30" fill="#f7a13b"/><path d="M34 52l7 9H27zM66 52l7 9H59z" fill="#3b2410"/><path d="M30 72q20 14 40 0l-5 3-5-3-5 4-5-4-5 4-5-4-5 3z" fill="#3b2410"/>`,
+  mot:`<path d="M10 22q5-6 10-2 2-4 4 0 2-4 4 0 5-4 10 2-6-2-9 3-2-3-5-3-3 0-5 3-3-5-9-3z" fill="#7a5a9e"/><circle cx="70" cy="66" r="4" fill="#f7a13b"/>`},
+ {n:'紅葉',stk:`<path d="M50 60v36" stroke="#8a4a1e" stroke-width="3" stroke-linecap="round"/><polygon points="${star(50,46,7,36,12,-90)}" fill="#e0482d" stroke="#b83218" stroke-width="2" stroke-linejoin="round"/><g stroke="#a8290f" stroke-width="1.6" stroke-linecap="round">${Array.from({length:7},(_,i)=>{const t=(-90+i*360/7)*Math.PI/180;return `<path d="M50 50L${(50+30*Math.cos(t)).toFixed(1)} ${(46+30*Math.sin(t)).toFixed(1)}"/>`}).join('')}</g><path d="M50 50v8" stroke="#b83218" stroke-width="3"/><polygon points="${star(80,78,5,14,6,-70)}" fill="#f2a12b"/>`,
+  mot:`<polygon points="${star(20,22,7,9,4)}" fill="#e86a3c"/><polygon points="${star(70,66,5,7,3,-60)}" fill="#f2b03b"/>`},
+ {n:'クリスマス',stk:`<rect x="44" y="82" width="12" height="14" fill="#7a4e24"/><path d="M50 14l30 34H62l22 22H16l22-22H20z" fill="#2e8b57"/><path d="M50 30l22 26H28z" fill="#3aa06a"/><polygon points="${star(50,13,5,10,4.5)}" fill="#ffd54f"/>${[[38,48,'#e53935'],[62,58,'#ffd54f'],[44,66,'#42a5f5'],[58,40,'#e53935'],[30,66,'#ffd54f'],[70,68,'#e53935']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`).join('')}`,
+  mot:`<g stroke="#9cc9ee" stroke-width="2" stroke-linecap="round"><path d="M22 12v20M13 17l18 10M13 27l18-10"/><path d="M70 60v12M65 63l10 6M65 69l10-6"/></g>`}];
+const BIRTHDAY={n:'お誕生日',stk:`<rect x="18" y="56" width="64" height="36" rx="6" fill="#f8bbd0"/><rect x="18" y="56" width="64" height="12" rx="6" fill="#fff"/><path d="M18 68q8 6 16 0t16 0 16 0 16 0" stroke="#fff" stroke-width="5" fill="none"/>${[30,42,58,70].map((x,i)=>`<rect x="${x-2.5}" y="34" width="5" height="22" rx="2" fill="${['#64b5f6','#ffd54f','#81c784','#e57373'][i]}"/><path d="M${x} 24q5 6 0 10-5-4 0-10z" fill="#ff9800"/>`).join('')}<circle cx="34" cy="80" r="3" fill="#e53935"/><circle cx="50" cy="82" r="3" fill="#e53935"/><circle cx="66" cy="80" r="3" fill="#e53935"/>`,
+  mot:`<rect x="14" y="16" width="8" height="4" rx="1" fill="#f48fb1" transform="rotate(30 18 18)"/><rect x="64" y="60" width="8" height="4" rx="1" fill="#64b5f6" transform="rotate(-25 68 62)"/><circle cx="66" cy="20" r="3" fill="#ffd54f"/>`};
+function bdSoon(g){const b=g&&g.profile.birthday;if(!b)return false;const t=new Date(b+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);if(isNaN(t))return false;const x=new Date(n.getFullYear(),t.getMonth(),t.getDate());if(x<n)x.setFullYear(x.getFullYear()+1);const d=Math.round((x-n)/864e5);return d<=3}
+function theme(g){const set=(g&&g.cover.season)||'auto';if(set==='off')return null;if(bdSoon(g))return BIRTHDAY;return SEASONS[set==='auto'?new Date().getMonth():+set]||null}
+const svg=(inner,vb='0 0 100 100')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+const tile=(mot,op)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><g opacity="${op}">${mot}</g></svg>`)}")`;
 const F={
  profile:[['name','おなまえ'],['kana','ふりがな'],['birthday','誕生日','date'],['sex','性別','select',['','オス','メス']],['breed','犬種'],['coat','毛色'],['neuter','去勢・避妊','select',['','済み','まだ']],['neuterDate','去勢・避妊をした日','date'],['regNo','登録番号（鑑札の番号）'],['chip','マイクロチップ番号'],['rabiesTag','狂犬病 注射済票の番号'],['blood','血液型'],['features','特徴・性格','textarea'],['likes','好きなこと・苦手なこと','textarea']],
  owner:[['name','お名前'],['kana','ふりがな'],['zip','郵便番号'],['address','住所','textarea'],['tel','電話番号','tel'],['mail','メールアドレス','email'],['sns','SNS（Instagram など）'],['emName','緊急連絡先のお名前'],['emRel','続柄・関係'],['emTel','緊急連絡先の電話','tel']],
@@ -240,20 +291,24 @@ function listCards(key,title,photoLabel){const defs=L[key];
  ${photoLabel?`<div class="note" style="margin-top:12px">${photoLabel}</div>${gallery(it.photos,key+':'+i)}`:''}</div>`).join('')}
 
 /* ---------- 各ページ ---------- */
+const delCard=()=>`<div class="card danger"><strong>${esc(S.profile.name||'この子')}のページを削除</strong><p class="note">写真・証明書・きろくもすべて消えます。元に戻せません。${dogList().length<2?'削除すると、まっさらな新しいページになります。':''}</p><button type="button" class="btn del" data-act="deldog" data-confirm>このページを削除する</button></div>`;
 const R={
-cover(){const c=col(),p=S.cover.photo;return `<h2>表紙</h2><div class="coverwrap">
- <div class="book" id="book"><div class="ttl">母子健康手帳</div>
+cover(){const c=col(),p=S.cover.photo,th=theme(S),fo=S.cover.font||'Noto Sans JP',se=S.cover.season||'auto';return `<div class="coverwrap">
+ <div class="book" id="book">${th?`<div class="stk">${svg(th.stk)}</div>`:''}<div class="ttl">母子健康手帳</div>
  <button type="button" class="ph" data-act="coverphoto" aria-label="表紙の写真をえらぶ">${p?`<img src="${esc(src(p))}"${pidAttr(p)} alt="${esc(S.profile.name||'愛犬')}の写真">`:`<span class="empty"><svg width="34%" viewBox="0 0 64 64" aria-hidden="true"><g fill="#c9b8a4"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="6"/><circle cx="24" cy="14" r="6"/><circle cx="40" cy="14" r="6"/><circle cx="50" cy="26" r="6"/></g></svg>タップして写真をえらぶ</span>`}</button>
  <div class="nm"><small>おなまえ</small><b id="cvname">${esc(S.profile.name||'　')}</b></div></div>
  <div><div class="card"><h3 style="margin-top:0">表紙の色</h3><div class="sw">${COLORS.map(x=>`<button type="button" style="background:${x.c}" aria-pressed="${x.k===c.k}" aria-label="${x.n}" data-act="color" data-k="${x.k}"><span>${x.n}</span></button>`).join('')}</div>
  <h3>写真とおなまえ</h3><div class="grid">${input('data-p="profile.name"',['name','おなまえ'],S.profile.name)}${input('data-p="profile.kana"',['kana','ふりがな'],S.profile.kana)}</div>
  <div class="row" style="margin-top:14px"><button type="button" class="btn" data-act="coverphoto">写真をえらぶ</button>${p?'<button type="button" class="btn ghost" data-act="coverdel" data-confirm>写真をはずす</button>':''}</div>
  <p class="note">写真は正方形に切り取られます。</p></div>
- <div class="card"><h3 style="margin-top:0">${esc(S.profile.name||'この子')}のこと</h3><p style="margin:0">${S.profile.birthday?`${fmt(S.profile.birthday)}生まれ・<span class="age" id="cvage">${age(S.profile.birthday)}</span>`:'<span class="note">「じこしょうかい」で誕生日を入れると年齢が出ます</span>'}</p>
- <p class="note" style="margin-bottom:0">${[S.profile.breed,S.profile.sex,S.profile.coat].filter(Boolean).map(esc).join(' ／ ')}</p></div></div></div>`},
-profile(){const w=[...S.weights].sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];return `<h2>じこしょうかい</h2>
+ <div class="card"><h3 style="margin-top:0">字体</h3><div class="fonts">${FONTS.map(f=>`<button type="button" data-act="font" data-k="${f.k}" aria-pressed="${f.k===fo}" style="font-family:'${f.k}'"><b>${esc(S.profile.name||'ポチ')}の手帳</b><small>${f.n}</small></button>`).join('')}</div></div>
+ <div class="card"><h3 style="margin-top:0">季節のイラスト</h3><div class="season">${th?`<span class="ic">${svg(th.stk)}</span>`:''}<label class="f" style="flex:1;min-width:200px"><span>${th?`いまは「${th.n}」のイラストです`:'イラストはお休み中です'}</span><select data-p="cover.season"><option value="auto" ${se==='auto'?'selected':''}>季節に合わせて自動で変える</option><option value="off" ${se==='off'?'selected':''}>表示しない</option>${SEASONS.map((x,i)=>`<option value="${i}" ${se===String(i)?'selected':''}>${i+1}月 ${x.n}で固定</option>`).join('')}</select></label></div><p class="note" style="margin-bottom:0">お誕生日の3日前からは、バースデーケーキになります。</p></div>
+ <div class="card"><h3 style="margin-top:0">${esc(S.profile.name||'この子')}のこと</h3><p style="margin:0">${S.profile.birthday?`${fmt(S.profile.birthday)}生まれ・<span class="age" id="cvage">${age(S.profile.birthday)}</span>`:'<span class="note">「自己紹介」で誕生日を入れると年齢が出ます</span>'}</p>
+ <p class="note" style="margin-bottom:0">${[S.profile.breed,S.profile.sex,S.profile.coat].filter(Boolean).map(esc).join(' ／ ')}</p></div>
+ ${delCard()}</div></div>`},
+profile(){const w=[...S.weights].sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];return `<h2>自己紹介</h2>
  <p class="age" id="pfage">${S.profile.birthday?age(S.profile.birthday):''}${w&&w.kg?`　いまの体重 ${esc(w.kg)}kg（${fmt(w.date)}）`:''}</p>${form('profile',F.profile)}
- ${dogList().length>1?`<div class="card"><strong>この子の手帳を削除</strong><p class="note">写真・証明書・きろくもすべて消えます。元に戻せません。</p><button type="button" class="btn del" data-act="deldog" data-confirm>${esc(S.profile.name||'この子')}の手帳を削除</button></div>`:''}`},
+ ${delCard()}`},
 owner(){return `<h2>保護者の連絡先</h2><p class="note">保護者の情報は、登録しているわんこ全員で共通です。</p>${form('owner',F.owner)}<p class="note">迷子になったときに見せられるよう、緊急連絡先も入れておくと安心です。</p>`},
 care(){return `<h2>動物病院・トリミング</h2>${listCards('places',it=>`${it.type||'動物病院'}：${it.name||'（名前未入力）'}`,'診察券・会員証の写真')}
  ${S.places.map(it=>it.tel?'':'').join('')}<button type="button" class="btn" data-act="add" data-k="places">＋ お店・病院を追加</button>`},
@@ -288,7 +343,9 @@ function renderAlerts(){const a=alertsList(),el=$('#alerts');if(!a.length){el.in
  el.innerHTML=`<div class="alerts${bad?' bad':''}" role="status"><b>${bad?'期限が切れているものがあります':'もうすぐ期限・予定があります'}</b><ul>${a.map(x=>`<li><a href="#${x.h}" data-act="goto" data-dog="${esc(x.dog)}" data-h="${x.h}">${multi?`【${esc(x.nm)}】`:''}${esc(x.t)}</a> ${x.d?`${fmt(x.d)} — ${x.n<0?`<strong>${-x.n}日すぎています</strong>`:x.n===0?'<strong>今日</strong>':`あと${x.n}日`}`:x.n?`あと${x.n}日`:''}</li>`).join('')}</ul></div>`}
 function renderDogs(){$('#dogs').innerHTML=dogList().map(g=>{const p=src(g.cover.photo),c=COLORS.find(x=>x.k===g.cover.color)||COLORS[0];
  return `<button type="button" class="dog" data-act="dog" data-id="${esc(g.id)}" aria-pressed="${g.id===curId}"><span class="av" style="background:${c.c}">${p?`<img src="${esc(p)}"${pidAttr(g.cover.photo)} alt="">`:''}</span><span class="dn">${esc(g.profile.name||'名前未入力')}</span></button>`}).join('')+`<button type="button" class="dog add2" data-act="newdog">＋ わんこを追加</button>`}
-function applyColor(){const c=col();document.documentElement.style.setProperty('--c',c.c);document.documentElement.style.setProperty('--cd',c.d);
+function applyColor(){const c=col(),st=document.documentElement.style,th=theme(S);st.setProperty('--c',c.c);st.setProperty('--cd',c.d);st.setProperty('--on',c.on||'#fff');
+ st.setProperty('--font',`"${S.cover.font||'Noto Sans JP'}"`);st.setProperty('--bgpat',th?tile(th.mot,.17):'none');st.setProperty('--hpat',th?tile(th.mot,.45):'none');
+ const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=c.c;
  $('#appname').textContent=S.profile.name?`${S.profile.name}の母子手帳`:'わんこの母子手帳';document.title=$('#appname').textContent;renderDogs()}
 const TABS=['cover','profile','owner','care','food','docs','insurance','log'];
 function cur(){const h=location.hash.slice(1);return TABS.includes(h)?h:'cover'}
@@ -301,7 +358,7 @@ window.addEventListener('hashchange',()=>{if(!S)return;renderAll();scrollTo(0,0)
 /* ---------- 入力 ---------- */
 function onEdit(e){const el=e.target,v=el.value;
  if(el.dataset.p){setP(el.dataset.p,v);if(el.dataset.p==='profile.name'){const n=$('#cvname');if(n)n.textContent=v||'　';applyColor()}
-  if(el.dataset.p==='profile.birthday'){renderAlerts()}if(el.dataset.p.startsWith('ins.end'))renderAlerts();sched(el.dataset.p.startsWith('owner.'));return}
+  if(el.dataset.p==='profile.birthday'){renderAlerts()}if(el.dataset.p==='cover.season'){sched();renderAll();return}if(el.dataset.p.startsWith('ins.end'))renderAlerts();sched(el.dataset.p.startsWith('owner.'));return}
  if(el.dataset.l){const it=S[el.dataset.l][+el.dataset.i];if(!it)return;it[el.dataset.f]=v;
   if(el.dataset.l==='docs'&&el.dataset.f==='date'&&e.type==='change'&&YEARLY.includes(it.cat||'混合ワクチン')&&v){it.next=plusYear(v);sched();renderAll();return}
   if(e.type==='change'&&(['next','date','type','cat'].includes(el.dataset.f)))renderAll();else renderAlerts();sched()}}
@@ -314,7 +371,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='dog'){useDog(b.dataset.id);renderAll()}
  else if(a==='goto'){e.preventDefault();useDog(b.dataset.dog);if(location.hash==='#'+b.dataset.h)renderAll();else location.hash=b.dataset.h}
  else if(a==='newdog'){const n=DEF(uid());D[n.id]=n;useDog(n.id);sched();location.hash==='#cover'||!location.hash?renderAll():(location.hash='cover');const i=document.querySelector('[data-p="profile.name"]');if(i)i.focus()}
- else if(a==='deldog'){if(dogList().length<2)return;const g=D[curId];[g.cover.photo,...g.ins.photos,...['places','docs'].flatMap(k=>g[k].flatMap(x=>x.photos||[]))].forEach(delPhoto);
+ else if(a==='font'){S.cover.font=b.dataset.k;sched();renderAll()}
+ else if(a==='deldog'){const g=D[curId];[g.cover.photo,...g.ins.photos,...['places','docs'].flatMap(k=>g[k].flatMap(x=>x.photos||[]))].forEach(delPhoto);
   delete D[curId];dirtyIds.delete(curId);delIds.add(curId);useDog(null);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,300);location.hash='cover';renderAll()}
  else if(a==='color'){S.cover.color=b.dataset.k;sched();renderAll()}
  else if(a==='coverphoto')choose(p=>{delPhoto(S.cover.photo);S.cover.photo=p},true);
