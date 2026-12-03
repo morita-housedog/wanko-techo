@@ -515,8 +515,7 @@ trims(){const ord=sorted('trims'),last=ord.length?S.trims[ord[0]]:null,ago=last&
  return `<h2>トリミングの記録</h2><datalist id="salonlist">${S.places.filter(x=>x.name&&x.type==='トリミング').map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>
  ${last?`<div class="card"><div class="tiles"><div class="tile"><span>前回のトリミング</span><b style="font-size:17px;white-space:normal">${esc(fmt(last.date)||'—')}</b>${ago!==null&&ago>=0?`<em>${ago===0?'今日':ago+'日前'}</em>`:''}</div><div class="tile"><span>次回の予約</span><b style="font-size:17px;white-space:normal">${nx?esc(fmt(nx)):'未定'}</b>${nx?`<em>${badge(nx,3)}</em>`:''}</div></div></div>`:''}
  <button type="button" class="btn" data-act="add" data-k="trims" style="margin-bottom:14px">＋ トリミングを記録</button>
- ${ord.length?tiles('trims',ord):'<div class="card note">まだありません。カット後の写真といっしょに記録しておくと、次の注文のときに便利です。</div>'}
- <p class="note">「次回の予約日」を入れると、3日前からお知らせします。お店の名前は「病院・トリミング」に登録したトリミングサロンから選べます。</p>`},
+ ${ord.length?tiles('trims',ord):'<div class="card note">まだありません。カット後の写真といっしょに記録しておくと、次の注文のときに便利です。</div>'}`},
 visits(){return `<h2>通院の記録</h2><datalist id="placelist">${S.places.filter(x=>x.name).map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>
  ${S.visits.length?sorted('visits').map(i=>item('visits',S.visits[i],i)).join(''):'<div class="card note">まだありません。</div>'}
  <button type="button" class="btn" data-act="add" data-k="visits">＋ 通院を記録</button><p class="note">保険の請求をするときにも便利です。</p>`}};
