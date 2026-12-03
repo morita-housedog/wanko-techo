@@ -40,7 +40,8 @@ nav a{flex:none;color:var(--on);text-decoration:none;padding:9px 14px 10px;borde
 nav a.on{background:var(--bg);color:var(--cd);opacity:1}
 main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 section[hidden]{display:none}
-h2{font-size:24px;margin:4px 0 16px;color:var(--cd);font-weight:900}
+h2{font-size:24px;margin:30px 0 16px;color:var(--cd);font-weight:900;position:relative;padding:0 88px 8px 2px;border-bottom:2px dashed color-mix(in srgb,var(--c) 75%,transparent)}
+.h2dog{position:absolute;right:8px;bottom:-14px;width:78px;height:auto;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.1))}
 h2{color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff))}
 h3{font-size:17px;margin:22px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
@@ -96,6 +97,15 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 .alerts .at em{font-style:normal;font-size:12px;background:var(--c);color:var(--on);padding:1px 8px;border-radius:99px;margin-right:6px;white-space:nowrap}
 .alerts a small{font-size:12px;color:var(--sub)}
 @media(max-width:480px){.peek{width:108px;right:10px}.ah{padding-right:110px}}
+.alerts.calm{padding-bottom:12px}.alerts.calm .ah{margin-bottom:0}
+.left .about{position:relative;margin-top:46px}
+.adog{position:absolute;right:14px;bottom:calc(100% - 18px);width:92px;height:auto;pointer-events:none}
+.about h3{padding-right:96px}
+.ft{margin-top:40px;position:relative;text-align:center}
+.fdogs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:-18px;position:relative;z-index:1;pointer-events:none}
+.fdogs img{width:86px;height:auto}.fdogs img:nth-child(2){width:98px}
+.fband{background:var(--c);color:var(--on);padding:28px 16px max(22px,env(safe-area-inset-bottom));font-weight:900;font-size:15px}
+.fband small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
 /* メニュー */
 .mbtn{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--on) 20%,transparent);color:var(--on);border:0;border-radius:99px;padding:4px 12px 4px 9px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -259,6 +269,7 @@ th{font-size:13px;color:var(--sub)}
   <section id="p-visits" hidden></section>
   <section id="p-trims" hidden></section>
 </main>
+<footer class="ft" aria-hidden="true"><div class="fdogs"><img src="dog-a.webp" alt="" width="360" height="300"><img src="dog-b.webp" alt="" width="360" height="354"><img src="dog-c.webp" alt="" width="360" height="331"></div><div class="fband">わんこの母子手帳<small>今日もいっしょに、いい一日を。</small></div></footer>
 <div id="menu" hidden role="dialog" aria-label="メニュー"><div class="mp"><div class="mtop"><img class="mdog" src="dog-c.webp" alt="" width="360" height="331"><b id="mttl">メニュー</b><button type="button" class="btn" data-act="menuclose">閉じる</button></div><div id="mlist"></div><button type="button" class="btn ghost" data-act="signout" style="width:100%;margin-top:22px">ログアウト</button></div></div>
 <div id="sheet" hidden role="dialog" aria-label="記録の詳細"><div class="sh"><div class="shtop"><button type="button" class="btn" data-act="shclose">閉じる</button></div><div id="shc"></div></div></div>
 <div id="lb" hidden role="dialog" aria-label="写真の拡大表示"><div class="lbbar"><span id="lbn"></span><button type="button" class="btn del" data-act="lbdel" data-confirm>この写真を削除</button><button class="btn" type="button" data-act="lbclose">閉じる</button></div>
@@ -494,7 +505,8 @@ function chart(){const pts=S.weights.filter(w=>w.date&&w.kg!==''&&!isNaN(+w.kg))
 
 /* ---------- 各ページ ---------- */
 const delCard=()=>`<div class="card danger"><strong>${esc(S.profile.name||'この子')}のページを削除</strong><p class="note">写真・証明書・記録もすべて消えます。元に戻せません。${dogList().length<2?'削除すると、まっさらな新しいページになります。':''}</p><button type="button" class="btn del" data-act="deldog" data-confirm>このページを削除する</button></div>`;
-const about=()=>{const P=S.profile;return `<div class="card about"><h3 style="margin-top:0">${esc(P.name||'この子')}のこと</h3>
+const myDog=()=>DOGIMG[Math.max(0,dogList().findIndex(g=>g.id===curId))%DOGIMG.length];
+const about=()=>{const P=S.profile;return `<div class="card about"><img class="adog" src="${myDog()}" alt="" width="360" height="330"><h3 style="margin-top:0">${esc(P.name||'この子')}のこと</h3>
  ${P.birthday?`<p>${esc(fmt(P.birthday))}生まれ・<span class="age">${esc(age(P.birthday))}</span></p>`:''}
  ${P.adopt?`<p>${esc(fmt(P.adopt))}にお迎え・<span class="age">${esc(since(P.adopt))}</span></p>`:''}
  ${!P.birthday&&!P.adopt?'<p class="note">「自己紹介」で誕生日やお迎えした日を入れると、ここに表示されます</p>':''}
@@ -569,7 +581,7 @@ function alertsList(){const a=[];
  {const n=untilAnniv(g.profile.adopt);if(n!==null&&n<=7)P({n,t:n===0?'今日はうちの子記念日！写真を記録に残そう':'もうすぐうちの子記念日',d:'',h:n===0?'growth':'profile',bd:1})}}
  return a.sort((x,y)=>x.n-y.n)}
 const DOGIMG=['dog-a.webp','dog-b.webp','dog-c.webp'];
-function renderAlerts(){const a=alertsList(),el=$('#alerts');if(!a.length){el.innerHTML='';return}
+function renderAlerts(){const a=alertsList(),el=$('#alerts');if(!a.length){el.innerHTML=cur()==='cover'?`<div class="alerts calm"><img class="peek" src="${DOGIMG[new Date().getDate()%DOGIMG.length]}" alt="" width="360" height="330"><div class="ah"><b>いまのところ予定はないよ</b><small>期限や記念日が近づいたら、ここでお知らせするね</small></div></div>`:'';return}
  const bad=a.some(x=>x.n<0&&!x.bd),multi=dogList().length>1,img=DOGIMG[new Date().getDate()%DOGIMG.length];
  el.innerHTML=`<div class="alerts${bad?' bad':''}" role="status"><img class="peek" src="${img}" alt="" width="360" height="330"><div class="ah"><b>${bad?'期限が切れているものがあるよ！':'もうすぐの予定だよ'}</b><small>おしらせ ${a.length}件</small></div><ul>${a.map(x=>{
   const lab=x.n<0?`<span class="dn">${-x.n}日</span><span>すぎてる</span>`:x.n===0?'<span class="dn">今日</span>':`<span>あと</span><span class="dn">${x.n}</span><span>日</span>`;
@@ -602,7 +614,7 @@ function applyColor(){const c=col(),st=document.documentElement.style,th=theme(S
 const TABS=['cover','profile','growth','owner','care','food','meds','docs','insurance','weight','sizes','visits','trims'];
 function cur(){const h=location.hash.slice(1);return TABS.includes(h)?h:'cover'}
 function renderAll(){applyColor();renderAlerts();const t=cur();
- TABS.forEach(k=>{const s=$('#p-'+k);s.hidden=k!==t;if(k===t)s.innerHTML=R[k]()});
+ TABS.forEach(k=>{const s=$('#p-'+k);s.hidden=k!==t;if(k===t){s.innerHTML=R[k]();const h=s.querySelector('h2');if(h)h.insertAdjacentHTML('beforeend',`<img class="h2dog" src="${DOGIMG[TABS.indexOf(k)%DOGIMG.length]}" alt="" width="360" height="330">`)}});
  hydrate();
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t));
  const nv=$('#nav'),on=nv.querySelector('a.on');if(on)nv.scrollLeft=on.offsetLeft-nv.clientWidth/2+on.clientWidth/2;
