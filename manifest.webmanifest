@@ -1,6 +1,6 @@
 {
-  "name": "わんこの母子手帳",
-  "short_name": "わんこ手帳",
+  "name": "愛犬手帳",
+  "short_name": "愛犬手帳",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
