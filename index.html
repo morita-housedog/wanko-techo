@@ -481,7 +481,7 @@ const SUM={
  places:it=>[esc(it.name||'名前未入力'),esc([it.type||'動物病院',it.tel].filter(Boolean).join('・'))],
  foods:it=>[esc(it.name||'フード名未入力'),esc([it.kind,it.amount&&'1回 '+it.amount,it.times].filter(Boolean).join('・'))],
  meds:it=>[esc(it.name||'お薬名未入力'),esc([it.purpose,it.timing].filter(Boolean).join('・'))+(it.next?' '+badge(it.next,3):'')],
- visits:it=>[`${esc(it.date?fmt(it.date):'日付未入力')}　${esc(it.place||'')}`,esc([it.reason,it.cost&&!isNaN(+it.cost)&&(+it.cost).toLocaleString()+'円'].filter(Boolean).join('・'))],
+ visits:it=>[esc(it.date?fmt(it.date):'日付未入力'),esc([it.place,it.reason,it.cost!==''&&it.cost!=null&&!isNaN(+it.cost)?(+it.cost).toLocaleString()+'円':''].filter(Boolean).join('・'))],
  docs:it=>[esc(it.title||it.cat||'証明書'),`${esc(it.title?it.cat||'':'')}${it.date?(it.title?'・':'')+esc(fmt(it.date)):''} ${it.next?badge(it.next):''}`]};
 const sumHTML=(k,it)=>{const [h,x]=SUM[k](it);return `<b>${h}</b>${x.trim()?`<small>${x}</small>`:''}`};
 function acts(key,it){const a=[],t=telNo(it.tel);
@@ -495,11 +495,17 @@ const tile=(label,val,wide)=>val?`<div class="ti${wide?' w':''}"><span>${esc(lab
 const tgroup=(title,arr)=>{const h=arr.join('');return h?`${title?`<h4 class="sh">${title}</h4>`:''}<div class="tls">${h}</div>`:''};
 const note=(label,v)=>v?`<div class="nt"><span>${esc(label)}</span><p>${esc(v)}</p></div>`:'';
 const PICON={'動物病院':'care','夜間・救急病院':'care','トリミング':'trims','ペットホテル':'owner'};
-function pic(key,it){if(key==='places')return `<span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[PICON[it.type||'動物病院']||'growth']}</svg></span>`;
+function pic(key,it){if(key==='visits')return `<span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON.visits}</svg></span>`;if(key==='places')return `<span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[PICON[it.type||'動物病院']||'growth']}</svg></span>`;
  if(key==='foods'){const p=(it.photos||[])[0];return `<span class="pic">${p?`<img src="${esc(src(p))}"${pidAttr(p)} alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.food}</svg>`}</span>`}return ''}
 const VIEW={
  places:it=>acts('places',it)+tgroup('',[tile('営業時間・休み',esc(it.hours),1),tile('住所',esc(it.address),1),tile('診察券番号・会員番号',esc(it.cardNo))])+note('メモ',it.memo),
+ visits:it=>{const pl=S.places.find(x=>x.name&&x.name===it.place),t=pl&&telNo(pl.tel);return (t?`<div class="acts" style="margin-top:0"><a class="btn ghost" href="tel:${esc(t)}">${esc(it.place)}に電話</a></div>`:'')+tgroup('',[tile('病院',esc(it.place)),tile('費用',it.cost!==''&&it.cost!=null&&!isNaN(+it.cost)?esc((+it.cost).toLocaleString())+'円':''),tile('内容（症状・処置）',esc(it.reason),1)])+note('メモ',it.memo)},
  foods:it=>acts('foods',it)+tgroup('',[tile('種類',esc(it.kind)),tile('1回の量',esc(it.amount)),tile('回数・時間',esc(it.times))])+note('メモ',it.memo)};
+function insView(){const I=S.ins,u=safeUrl(I.url),n=days(I.end);
+ return `<div class="pfh"><span class="av2" style="width:72px;height:72px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:36px;height:36px;fill:none;stroke:var(--cd);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round">${ICON.insurance}</svg></span><div><b class="pfn">${esc(I.company||'保険会社未入力')}</b>${I.plan?`<div class="pchips"><span>${esc(I.plan)}</span></div>`:''}</div></div>
+ ${u?`<div class="acts"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">マイページにログイン ↗</a></div>`:''}
+ ${tgroup('契約内容',[tile('証券番号',esc(I.policy),1),tile('保険期間',I.start||I.end?`${esc(fmt(I.start)||'—')} 〜 ${esc(fmt(I.end)||'—')}${n!==null?`<small>${n<0?'満了日をすぎています':'満了まであと'+n+'日'}</small>`:''}`:'',1),tile('ログインID',esc(I.loginId),1)])}
+ ${note('メモ',I.memo)}`}
 function profileView(){const P=S.profile,ph=S.cover.photo;
  return `<div class="pfh"><span class="av2">${ph?`<img src="${esc(src(ph))}"${pidAttr(ph)} alt="">`:`<img class="il" src="${myDog()}" alt="">`}</span><div><b class="pfn">${esc(P.name||'名前未入力')}</b>${P.kana?`<span class="pfk">${esc(P.kana)}</span>`:''}<div class="pchips">${[P.sex,P.breed,age(P.birthday)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>
  ${tgroup('基本のこと',[tile('誕生日',P.birthday?`${esc(fmt(P.birthday))}<small>${esc(age(P.birthday))}</small>`:''),tile('お迎えした日',P.adopt?`${esc(fmt(P.adopt))}<small>${esc(since(P.adopt))}</small>`:''),tile('毛色',esc(P.coat)),tile('血液型',esc(P.blood))])}
@@ -602,9 +608,8 @@ docs(){const cats=L.docs[0][3],cat=d=>d.cat||cats[0],cnt=c=>S.docs.filter(d=>cat
  ${list.length?`<div class="docs">${list.map(i=>docCard(S.docs[i],i)).join('')}</div>`:'<div class="card note emp">まだありません。下のボタンから接種証明書や保険証の写真を追加しましょう。</div>'}
  <div class="row"><button type="button" class="btn" data-act="add" data-k="docs">＋ 証明書を追加</button><button type="button" class="btn ghost" data-act="add" data-k="docs" data-cat="動物病院の診察券・保険証">＋ 病院の保険証</button><button type="button" class="btn ghost" data-act="add" data-k="docs" data-cat="ペット保険証">＋ ペット保険証</button></div>
  <p class="note">写真をタップすると大きく表示され、そこから削除もできます。ワクチン・狂犬病は接種日を入れると次回（1年後）が自動で入り、期限の1か月前からお知らせします。</p>`},
-insurance(){const u=safeUrl(S.ins.url);return `<h2>ペット保険</h2>
- ${u?`<div class="card"><a class="btn linkbig" href="${esc(u)}" target="_blank" rel="noopener">マイページにログイン ↗</a>${S.ins.end?`<p style="margin:10px 0 0">満了日まで ${badge(S.ins.end)}</p>`:''}</div>`:''}
- ${sec('ins',F.ins)}<div class="card"><strong>保険証の写真</strong><p class="note" style="margin:4px 0 0">タップで拡大・削除できます。</p>${gallery(S.ins.photos,'ins')}</div>`},
+insurance(){return `<h2>ペット保険</h2>
+ ${sec('ins',F.ins,'',insView)}<div class="card"><strong>保険証の写真</strong><p class="note" style="margin:4px 0 0">タップで拡大・削除できます。</p>${gallery(S.ins.photos,'ins')}</div>`},
 sizes(){const ord=sorted('sizes'),M=[['背丈','height'],['首回り','neck'],['胸囲','chest'],['腹囲','waist']],ok=v=>v!==''&&v!=null&&!isNaN(+v);
  const vals=k=>ord.map(i=>S.sizes[i]).filter(x=>ok(x[k])),last=ord.length?S.sizes[ord[0]]:null;
  return `<h2>体のサイズ</h2><p class="note">お洋服を買うときの参考に。単位はすべて cm です。</p>
@@ -625,7 +630,7 @@ trims(){const ord=sorted('trims'),last=ord.length?S.trims[ord[0]]:null,ago=last&
  ${last?`<div class="card"><div class="tiles"><div class="tile"><span>前回のトリミング</span><b style="font-size:17px;white-space:normal">${esc(fmt(last.date)||'—')}</b>${ago!==null&&ago>=0?`<em>${ago===0?'今日':ago+'日前'}</em>`:''}</div><div class="tile"><span>次回の予約</span><b style="font-size:17px;white-space:normal">${nx?esc(fmt(nx)):'未定'}</b>${nx?`<em>${badge(nx,3)}</em>`:''}</div></div></div>`:''}
  <button type="button" class="btn" data-act="add" data-k="trims" style="margin-bottom:14px">＋ トリミングを記録</button>
  ${ord.length?tiles('trims',ord):'<div class="card note emp">まだありません。カット後の写真といっしょに記録しておくと、次の注文のときに便利です。</div>'}`},
-visits(){return `<h2>通院の記録</h2><button type="button" class="btn" data-act="add" data-k="visits" style="margin-bottom:14px">＋ 通院を記録</button><datalist id="placelist">${S.places.filter(x=>x.name).map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>
+visits(){const y=String(new Date().getFullYear()),yv=S.visits.filter(v=>(v.date||'').startsWith(y)),sum=yv.reduce((a,v)=>a+(isNaN(+v.cost)?0:+v.cost||0),0);return `<h2>通院の記録</h2>${S.visits.length?`<div class="card"><div class="tiles" style="margin:0"><div class="tile"><span>${y}年の通院</span><b>${yv.length}<small>回</small></b></div><div class="tile"><span>${y}年の費用の合計</span><b style="font-size:22px">${sum.toLocaleString()}<small>円</small></b></div></div></div>`:''}<button type="button" class="btn" data-act="add" data-k="visits" style="margin-bottom:14px">＋ 通院を記録</button><datalist id="placelist">${S.places.filter(x=>x.name).map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>
  ${S.visits.length?sorted('visits').map(i=>item('visits',S.visits[i],i)).join(''):'<div class="card note emp">まだありません。</div>'}
  <p class="note">保険の請求をするときにも便利です。</p>`}};
 
