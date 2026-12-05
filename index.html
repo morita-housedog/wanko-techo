@@ -106,6 +106,50 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 .fdogs img{width:86px;height:auto}.fdogs img:nth-child(2){width:98px}
 .fband{background:var(--c);color:var(--on);padding:28px 16px max(22px,env(safe-area-inset-bottom));font-weight:900;font-size:15px}
 .fband small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
+/* 日記 */
+.dtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;background:color-mix(in srgb,var(--c) 18%,var(--card));border-radius:99px;padding:4px}
+.seg button{border:0;background:none;min-height:38px;padding:4px 16px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--cd);box-shadow:0 2px 6px -2px rgba(0,0,0,.2)}
+.dsearch{flex:1;min-width:160px;position:relative}
+.dsearch input{padding-left:38px;border-radius:99px;min-height:42px}
+.dsearch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round}
+.dmo{font-size:15px;color:var(--sub);margin:20px 4px 8px;font-weight:700}
+.dr{display:flex;gap:12px;align-items:stretch;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;color:inherit;font:inherit}
+.dd{flex:none;width:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff))}
+.dd em{font-style:normal;font-size:12px;font-weight:700}.dd b{font-size:28px;font-weight:900}.dd small{font-size:11px;color:var(--sub);margin-top:3px}
+.dd.sun{color:#d4486a}.dd.sat{color:#2f7cc8}
+.dx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dx b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dx span{font-size:13px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
+.dth{flex:none;width:84px;height:84px;border-radius:12px;overflow:hidden;align-self:center;background:var(--bg)}
+.dth img{width:100%;height:100%;object-fit:cover;display:block}
+.memo{position:relative;background:color-mix(in srgb,var(--c) 22%,var(--card));border-radius:18px;padding:14px;margin-bottom:6px}
+.memo>span{font-size:12px;font-weight:900;color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff))}
+.memo .dr{margin:8px 0 0}
+.dtags{display:flex;flex-wrap:wrap;gap:6px}
+.dtag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,var(--card));border:1.5px solid transparent;cursor:pointer;color:var(--ink);min-height:30px}
+.dtag[aria-pressed=false]{background:var(--card);border-color:var(--line);color:var(--sub)}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font-size:17px}
+.calh button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calg .w{text-align:center;font-size:11px;font-weight:700;color:var(--sub);padding:2px 0}
+.cd2{aspect-ratio:1;border-radius:10px;border:0;background:var(--bg);position:relative;overflow:hidden;cursor:pointer;padding:0;font:inherit;color:var(--ink)}
+.cd2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cd2 span{position:absolute;left:4px;top:3px;font-size:12px;font-weight:700;z-index:1}
+.cd2.has span{background:rgba(255,255,255,.85);color:#3a2f25;border-radius:6px;padding:0 4px}
+.cd2.dot::after{content:"";position:absolute;left:50%;bottom:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--cd)}
+.cd2.today{box-shadow:inset 0 0 0 2px var(--c)}
+.cd2.sel{box-shadow:inset 0 0 0 3px var(--cd)}
+.cd2.empty{background:none;cursor:default}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;border:0;background:var(--cd);color:#fff;box-shadow:0 10px 22px -8px rgba(0,0,0,.45);z-index:12;cursor:pointer;display:grid;place-items:center}
+.fab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dv .dmeta{font-size:14px;color:var(--sub);margin:0 0 6px}
+.dv h3{font-size:21px;margin:4px 0 8px;overflow-wrap:anywhere}
+.dv .dbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin:0}
+.dv textarea.big{min-height:180px;line-height:1.7}
 /* メニュー */
 .mbtn{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--on) 20%,transparent);color:var(--on);border:0;border-radius:99px;padding:4px 12px 4px 9px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -282,7 +326,7 @@ th{font-size:13px;color:var(--sub)}
   <div class="hd"><h1 id="appname">愛犬手帳</h1><span id="st">読み込み中…</span><button type="button" class="mbtn" data-act="menu" aria-label="メニューを開く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>メニュー</button></div>
   <div id="dogs" class="dogs" aria-label="わんこを切りかえ"></div>
   <nav id="nav">
-    <a href="#cover">表紙</a><a href="#profile">自己紹介</a><a href="#growth">成長記録</a><a href="#owner">保護者</a><a href="#care">病院・トリミング</a><a href="#food">ごはん</a><a href="#meds">お薬</a><a href="#docs">証明書・診察券</a><a href="#insurance">ペット保険</a><a href="#weight">体重の記録</a><a href="#sizes">体のサイズ</a><a href="#visits">通院の記録</a><a href="#trims">トリミングの記録</a>
+    <a href="#cover">表紙</a><a href="#profile">自己紹介</a><a href="#growth">成長記録</a><a href="#diary">日記</a><a href="#owner">保護者</a><a href="#care">病院・トリミング</a><a href="#food">ごはん</a><a href="#meds">お薬</a><a href="#docs">証明書・診察券</a><a href="#insurance">ペット保険</a><a href="#weight">体重の記録</a><a href="#sizes">体のサイズ</a><a href="#visits">通院の記録</a><a href="#trims">トリミングの記録</a>
   </nav>
 </header>
 <main>
@@ -298,6 +342,7 @@ th{font-size:13px;color:var(--sub)}
   <section id="p-weight" hidden></section>
   <section id="p-sizes" hidden></section>
   <section id="p-growth" hidden></section>
+  <section id="p-diary" hidden></section>
   <section id="p-visits" hidden></section>
   <section id="p-trims" hidden></section>
 </main>
@@ -393,7 +438,10 @@ const YEARLY=['混合ワクチン','狂犬病予防注射'];
 
 let D={},O={},curId=null,S=null,db=null,loaded=false,unsubs=[],saving=false,again=false,tmr=null,pick=null;
 const dirtyIds=new Set(),delIds=new Set();let ownerDirty=false;
-const isDirty=()=>dirtyIds.size||delIds.size||ownerDirty;
+let DIARY={},DVIEW='list',DQ='',DSEL=null,DMONTH=new Date().toLocaleDateString('sv').slice(0,7);const dDirty=new Set(),dDel=new Set();
+const isDirty=()=>dirtyIds.size||delIds.size||ownerDirty||dDirty.size||dDel.size;
+function schedDiary(id){dDirty.add(id);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,700)}
+const touch=path=>{if(path&&path.startsWith('diary:'))schedDiary(path.slice(6));else sched()};
 const dogList=()=>Object.values(D).sort((a,b)=>(a.created||0)-(b.created||0));
 function useDog(id){if(!D[id])id=(dogList()[0]||{}).id;if(!id){const n=DEF(uid());D[n.id]=n;id=n.id}curId=id;S=D[id];try{localStorage.setItem('dogbook-cur',id)}catch(e){}}
 const $=s=>document.querySelector(s);
@@ -425,10 +473,12 @@ function merge(d,id){const b=DEF(id);if(!d||typeof d!=='object')return b;if(d.cr
 /* ---------- 保存 ---------- */
 function sched(owner){if(owner)ownerDirty=true;else dirtyIds.add(curId);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,700)}
 function flush(){if(!db)return;
- const ids=[...dirtyIds],dels=[...delIds],ow=ownerDirty;dirtyIds.clear();ownerDirty=false;
+ const ids=[...dirtyIds],dels=[...delIds],ow=ownerDirty,dids=[...dDirty],ddels=[...dDel];dirtyIds.clear();ownerDirty=false;dDirty.clear();
  const jobs=[...dels.map(id=>deleteDoc(doc(fs,'dogs',id)).then(()=>delIds.delete(id))),
   ...ids.filter(id=>D[id]).map(id=>setDoc(doc(fs,'dogs',id),JSON.parse(JSON.stringify(D[id])))),
-  ...(ow?[setDoc(doc(fs,'shared','owner'),{...O})]:[])];
+  ...(ow?[setDoc(doc(fs,'shared','owner'),{...O})]:[]),
+  ...ddels.map(id=>deleteDoc(doc(fs,'diary',id)).then(()=>dDel.delete(id))),
+  ...dids.filter(id=>DIARY[id]).map(id=>setDoc(doc(fs,'diary',id),JSON.parse(JSON.stringify(DIARY[id]))))];
  if(!navigator.onLine)status('オフライン：つながったら自動で保存します');
  Promise.all(jobs).then(()=>{if(!isDirty())status('保存しました')}).catch(e=>{status(e&&e.code==='permission-denied'?'保存する権限がありません':'保存できませんでした',true)})}
 
@@ -454,7 +504,7 @@ function choose(put,single){pick={put,single};$('#fp').click()}
 const OPEN=new Set(),EDIT=new Set();let DOCF='all',GRF='all',LB=null,SHEET=null;
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-id]'))d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id)},true);
 function gallery(arr,path){return `<div class="gal">${(arr||[]).map((p,i)=>`<button type="button" class="th" data-act="zoom" data-path="${esc(path)}" data-i="${i}" aria-label="写真${i+1}を拡大"><img src="${esc(src(p))}"${pidAttr(p)} alt="">${i===0&&arr.length>1?'<span class="mainb">メイン</span>':''}</button>`).join('')}<button type="button" class="add" data-act="addphoto" data-path="${esc(path)}">＋<br>写真を追加</button></div>`}
-function photosAt(path){const [k,id]=path.split(':');if(k==='ins')return S.ins.photos;const it=(S[k]||[]).find(x=>x.id===id);if(!it)return [];it.photos=it.photos||[];return it.photos}
+function photosAt(path){const [k,id]=path.split(':');if(k==='ins')return S.ins.photos;if(k==='diary'){const it=DIARY[id];if(!it)return [];it.photos=it.photos||[];return it.photos}const it=(S[k]||[]).find(x=>x.id===id);if(!it)return [];it.photos=it.photos||[];return it.photos}
 
 /* ---------- 部品 ---------- */
 function input(attr,[k,label,type='text',opts],val,wide){const v=esc(val??'');let el;
@@ -544,7 +594,40 @@ const UNIT={trims:'回',growth:'件'};
 function tiles(key,ord,group=true){const by=new Map();ord.forEach(i=>{const y=group?(S[key][i].date||'').slice(0,4)||'日付なし':'';if(!by.has(y))by.set(y,[]);by.get(y).push(i)});
  return [...by.keys()].map(y=>`${group?`<h3 class="ygrp">${esc(y==='日付なし'?y:y+'年')}（${by.get(y).length}${UNIT[key]}）</h3>`:''}<div class="tgrid">${by.get(y).map(i=>{const t=S[key][i],ph=t.photos||[],[l1,l2]=TILE[key](t);
  return `<button type="button" class="tt" data-act="open" data-k="${key}" data-id="${esc(t.id)}"><span class="ph2">${ph.length?`<img src="${esc(src(ph[0]))}"${pidAttr(ph[0])} alt="">${ph.length>1?`<span class="cnt">${ph.length}枚</span>`:''}`:'写真なし'}</span><span class="tx"><b>${esc(t.date?(group?fmt(t.date).replace(/^\d+年/,''):fmt(t.date)):'日付未入力')}</b><small>${esc(l1)}</small><small>${esc(l2)}</small></span></button>`}).join('')}</div>`).join('')}
+const DTAGS=['おさんぽ','ごはん完食','あそんだ','おでかけ','ねんね','あまえんぼ','いたずら','おふろ','体調いまいち'];
+const WD='日月火水木金土';
+const wdOf=d=>{const t=new Date(d+'T00:00:00');return isNaN(t)?'':WD[t.getDay()]};
+const nowTime=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
+const myDiary=()=>Object.values(DIARY).filter(x=>x.dog===curId).sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||'')));
+function drow(it){const w=wdOf(it.date),ph=(it.photos||[])[0],d=it.date?+it.date.slice(8,10):'';
+ return `<button type="button" class="dr" data-act="open" data-k="diary" data-id="${esc(it.id)}"><span class="dd${w==='日'?' sun':w==='土'?' sat':''}"><em>${esc(w)}</em><b>${esc(d)}</b><small>${esc(it.time||'')}</small></span><span class="dx"><b>${esc(it.title||(it.body||'').split('\n')[0]||'（無題）')}</b><span>${esc(it.body||'')}</span>${(it.tags||[]).length?`<span class="dtags" style="-webkit-line-clamp:unset;display:flex;margin-top:2px">${it.tags.slice(0,3).map(t=>`<i class="dtag" style="font-style:normal;cursor:inherit">${esc(t)}</i>`).join('')}</span>`:''}</span>${ph?`<span class="dth"><img src="${esc(src(ph))}"${pidAttr(ph)} alt=""></span>`:''}</button>`}
+function diaryListHTML(){const q=DQ.trim().toLowerCase();let list=myDiary();
+ if(q)list=list.filter(x=>[x.title,x.body,...(x.tags||[])].join(' ').toLowerCase().includes(q));
+ if(!list.length)return `<div class="card note emp">${q?'見つかりませんでした。':'まだ日記がありません。右下のボタンから、今日のようすを書いてみましょう。'}</div>`;
+ const by=new Map();list.forEach(x=>{const m=(x.date||'').slice(0,7)||'日付なし';if(!by.has(m))by.set(m,[]);by.get(m).push(x)});
+ return [...by.keys()].map(m=>`<h3 class="dmo">${esc(m==='日付なし'?m:+m.slice(0,4)+'年'+(+m.slice(5,7))+'月')}</h3>${by.get(m).map(drow).join('')}`).join('')}
+function calHTML(){const [y,m]=DMONTH.split('-').map(Number),first=new Date(y,m-1,1).getDay(),dim=new Date(y,m,0).getDate(),td=today(),by={};
+ myDiary().forEach(x=>{if(x.date&&x.date.startsWith(DMONTH))(by[x.date]=by[x.date]||[]).push(x)});
+ let cells=WD.split('').map((w,i)=>`<span class="w" style="${i===0?'color:#d4486a':i===6?'color:#2f7cc8':''}">${w}</span>`).join('');
+ for(let i=0;i<first;i++)cells+='<span class="cd2 empty"></span>';
+ for(let d=1;d<=dim;d++){const ds=`${DMONTH}-${String(d).padStart(2,'0')}`,es=by[ds]||[],ph=es.map(x=>(x.photos||[])[0]).find(Boolean);
+  cells+=`<button type="button" class="cd2${ph?' has':es.length?' dot':''}${ds===td?' today':''}${ds===DSEL?' sel':''}" data-act="dday" data-d="${ds}" aria-label="${m}月${d}日${es.length?'・日記'+es.length+'件':''}">${ph?`<img src="${esc(src(ph))}"${pidAttr(ph)} alt="">`:''}<span>${d}</span></button>`}
+ const sel=DSEL&&DSEL.startsWith(DMONTH)?(by[DSEL]||[]):null;
+ return `<div class="cal"><div class="calh"><button type="button" data-act="dmon" data-n="-1" aria-label="前の月">‹</button><b>${y}年${m}月</b><button type="button" data-act="dmon" data-n="1" aria-label="次の月">›</button></div><div class="calg">${cells}</div></div>
+ ${sel?`<h3 class="dmo">${+DSEL.slice(5,7)}月${+DSEL.slice(8)}日（${wdOf(DSEL)}）</h3>${sel.map(drow).join('')}<button type="button" class="btn ghost" data-act="add" data-k="diary" data-date="${DSEL}">＋ この日の日記を書く</button>`:'<p class="note" style="margin-top:10px">日付をタップすると、その日の日記が見られます。</p>'}`}
+function diaryCard(it){const id='diary:'+it.id,ph=it.photos||[],ed=EDIT.has(id),tags=it.tags||[],A=`data-id="${esc(it.id)}"`;
+ if(ed)return `<article class="gr dv" data-id="${esc(id)}"><div class="in"><div class="grid"><label class="f"><span>日付</span><input type="date" data-d="date" ${A} value="${esc(it.date)}"></label><label class="f"><span>時間</span><input type="time" data-d="time" ${A} value="${esc(it.time)}"></label>
+ <label class="f w"><span>タイトル</span><input type="text" data-d="title" ${A} value="${esc(it.title)}" placeholder="例：はじめての雪"></label>
+ <label class="f w"><span>今日のようす</span><textarea class="big" data-d="body" ${A} placeholder="今日あったこと、かわいかったこと…">${esc(it.body)}</textarea></label></div>
+ <div class="note" style="margin:14px 0 6px">タグ</div><div class="dtags">${DTAGS.map(t=>`<button type="button" class="dtag" data-act="dtag" ${A} data-t="${esc(t)}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join('')}</div>
+ <div class="note" style="margin-top:14px">写真（タップで拡大・メイン変更・削除）</div>${gallery(ph,id)}
+ <div class="row" style="margin-top:14px"><button type="button" class="btn" data-act="done" data-key="${esc(id)}">完了</button><button type="button" class="btn del" data-act="ddel" ${A} data-confirm>この日記を削除</button></div></div></article>`;
+ return `<article class="gr dv" data-id="${esc(id)}">${ph.length?`<button type="button" class="big" data-act="zoom" data-path="${esc(id)}" data-i="0" aria-label="写真を拡大"><img src="${esc(src(ph[0]))}"${pidAttr(ph[0])} alt="">${ph.length>1?`<span class="cnt">全${ph.length}枚</span>`:''}</button>`:''}
+ <div class="in"><p class="dmeta">${esc(it.date?fmt(it.date)+'（'+wdOf(it.date)+'）':'日付未入力')} ${esc(it.time||'')}</p>${tags.length?`<div class="dtags">${tags.map(t=>`<span class="dtag">${esc(t)}</span>`).join('')}</div>`:''}
+ <h3>${esc(it.title||'（無題）')}</h3>${it.body?`<p class="dbody">${esc(it.body)}</p>`:''}${ph.length>1?gallery(ph,id):''}
+ <div class="row" style="margin-top:14px"><button type="button" class="btn ghost" data-act="edit" data-key="${esc(id)}">編集する</button></div></div></article>`}
 function renderSheet(){const sh=$('#sheet');if(!SHEET){sh.hidden=true;document.body.style.overflow='';return}
+ if(SHEET.k==='diary'){const it=DIARY[SHEET.id];if(!it){SHEET=null;return renderSheet()}$('#shc').innerHTML=diaryCard(it);sh.hidden=false;document.body.style.overflow='hidden';hydrate();return}
  const i=S[SHEET.k].findIndex(x=>x.id===SHEET.id);if(i<0){SHEET=null;return renderSheet()}
  $('#shc').innerHTML=(SHEET.k==='growth'?growthCard:trimCard)(S[SHEET.k][i],i);sh.hidden=false;document.body.style.overflow='hidden';hydrate()}
 function trimCard(it,i){const id='trims:'+it.id,ph=it.photos||[],ed=EDIT.has(id);
@@ -617,6 +700,13 @@ sizes(){const ord=sorted('sizes'),M=[['背丈','height'],['首回り','neck'],['
   return `<div class="tile"><span>${n}</span><b>${cur?esc(cur[k]):'—'}<small>cm</small></b>${cur&&cur!==last?`<em>${esc(fmt(cur.date))}に測定</em>`:''}${df?`<em>前回から ${df>0?'+':''}${df}</em>`:''}</div>`}).join('')}</div>${last.memo?`<p class="cm" style="margin:8px 0 0">${esc(last.memo)}</p>`:''}</div>`:''}
  <button type="button" class="btn" data-act="add" data-k="sizes" style="margin-bottom:14px">＋ サイズを測った</button>
  ${ord.length?`<h3>これまでの記録</h3>${ord.map(i=>item('sizes',S.sizes[i],i)).join('')}`:'<div class="card note emp">まだありません。メジャーで測って記録しましょう。</div>'}`},
+diary(){const td=today(),past=myDiary().filter(x=>x.date&&x.date.slice(5)===td.slice(5)&&x.date<td);
+ return `<h2>日記</h2><p class="note" style="margin-top:-6px">毎日のちょっとしたことを、気軽に残しておけます。</p>
+ ${past.length?`<div class="memo"><span>${td.slice(0,4)-past[0].date.slice(0,4)}年前の今日</span>${drow(past[0])}</div>`:''}
+ <div class="dtop"><div class="seg" role="group" aria-label="表示の切りかえ"><button type="button" data-act="dview" data-v="list" aria-pressed="${DVIEW==='list'}">リスト</button><button type="button" data-act="dview" data-v="cal" aria-pressed="${DVIEW==='cal'}">カレンダー</button></div>
+ ${DVIEW==='list'?`<label class="dsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="dsearch" placeholder="日記をさがす" value="${esc(DQ)}" aria-label="日記をさがす"></label>`:''}</div>
+ <div id="dlist">${DVIEW==='list'?diaryListHTML():calHTML()}</div>
+ <button type="button" class="fab" data-act="add" data-k="diary" aria-label="日記を書く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.2-1 10.3-10.3a2.1 2.1 0 0 0-3-3L5.2 16 4 20z"/><path d="M13.5 7.5l3 3"/></svg></button>`},
 growth(){const kinds=L.growth[0][3],kd=x=>x.kind||'日常の出来事',cnt=c=>S.growth.filter(x=>kd(x)===c).length;if(GRF!=='all'&&!cnt(GRF))GRF='all';
  const list=sorted('growth').filter(i=>GRF==='all'||kd(S.growth[i])===GRF),chips=[['all','すべて',S.growth.length],...kinds.map(c=>[c,c,cnt(c)]).filter(x=>x[2])];
  return `<h2>成長記録</h2><p class="note">記念日・お出かけ・日常の出来事を、写真といっしょに残せます。</p>
@@ -650,10 +740,10 @@ function renderAlerts(){const a=alertsList(),el=$('#alerts');if(!a.length){el.in
  el.innerHTML=`<div class="alerts${bad?' bad':''}" role="status"><img class="peek" src="${img}" alt="" width="360" height="330"><div class="ah"><b>${bad?'期限が切れているものがあるよ！':'もうすぐの予定だよ'}</b><small>おしらせ ${a.length}件</small></div><ul>${a.map(x=>{
   const lab=x.n<0?`<span class="dn">${-x.n}日</span><span>すぎてる</span>`:x.n===0?'<span class="dn">今日</span>':`<span>あと</span><span class="dn">${x.n}</span><span>日</span>`;
   return `<li class="${x.bd?'cel':x.n<0?'over':x.n<=7?'near':''}"><span class="cd">${lab}</span><a href="#${x.h}" data-act="goto" data-dog="${esc(x.dog)}" data-h="${x.h}"><span class="at">${multi?`<em>${esc(x.nm)}</em>`:''}${esc(x.t)}</span>${x.d?`<small>${esc(fmt(x.d))}</small>`:''}</a></li>`}).join('')}</ul></div>`}
-const MENU=[['てちょう',[['cover','表紙'],['profile','自己紹介'],['growth','成長記録'],['owner','保護者']]],
+const MENU=[['てちょう',[['cover','表紙'],['profile','自己紹介'],['growth','成長記録'],['diary','日記'],['owner','保護者']]],
  ['健康・おせわ',[['care','病院・トリミング'],['food','ごはん'],['meds','お薬'],['docs','証明書・診察券'],['insurance','ペット保険']]],
  ['記録',[['weight','体重の記録'],['sizes','体のサイズ'],['visits','通院の記録'],['trims','トリミングの記録']]]];
-const ICON={cover:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+const ICON={diary:'<path d="M6 3h10l3 3v15H6z"/><path d="M9.5 9h6M9.5 13h6M9.5 17h3"/>',cover:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
  profile:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.4"/><path d="M5.8 16.2a3.6 3.6 0 0 1 6.4 0M14 10h4M14 13.5h3"/>',
  growth:'<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>',
  owner:'<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
@@ -675,7 +765,7 @@ function applyColor(){const c=col(),st=document.documentElement.style,th=theme(S
  st.setProperty('--font',`"${S.cover.font||'Noto Sans JP'}"`);st.setProperty('--bgpat',th?bgTile(th.mot,.17):'none');st.setProperty('--hpat',th?bgTile(th.mot,.45):'none');
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=c.c;
  $('#appname').textContent=S.profile.name?`${S.profile.name}の愛犬手帳`:'愛犬手帳';document.title=$('#appname').textContent;renderDogs()}
-const TABS=['cover','profile','growth','owner','care','food','meds','docs','insurance','weight','sizes','visits','trims'];
+const TABS=['cover','profile','growth','diary','owner','care','food','meds','docs','insurance','weight','sizes','visits','trims'];
 function cur(){const h=location.hash.slice(1);return TABS.includes(h)?h:'cover'}
 function renderAll(){applyColor();renderAlerts();const t=cur();
  TABS.forEach(k=>{const s=$('#p-'+k);s.hidden=k!==t;if(k===t){s.innerHTML=R[k]();const h=s.querySelector('h2');if(h)h.insertAdjacentHTML('beforeend',`<img class="h2dog" src="${DOGIMG[TABS.indexOf(k)%DOGIMG.length]}" alt="" width="360" height="330">`)}});
@@ -687,6 +777,8 @@ window.addEventListener('hashchange',()=>{if(!S)return;SHEET=null;renderAll();sc
 
 /* ---------- 入力 ---------- */
 function onEdit(e){const el=e.target,v=el.value;
+ if(el.id==='dsearch'){DQ=v;$('#dlist').innerHTML=diaryListHTML();hydrate();return}
+ if(el.dataset.d){const it=DIARY[el.dataset.id];if(!it)return;it[el.dataset.d]=v;schedDiary(it.id);return}
  if(el.dataset.p){const p=el.dataset.p;setP(p,v);if(!el.closest('#p-cover'))EDIT.add('sec:'+p.split('.')[0]);
   if(p==='profile.name'){const n=$('#cvname');if(n)n.textContent=v||'　';applyColor()}
   if(p==='cover.season'){sched();renderAll();return}
@@ -698,7 +790,7 @@ function onEdit(e){const el=e.target,v=el.value;
   if(k==='weights'&&e.type==='change'){const c=$('#wchart');if(c)c.outerHTML=chart()}
   renderAlerts();sched()}}
 document.addEventListener('input',e=>{if(e.target.matches('input:not([type=date]):not([type=file]),textarea'))onEdit(e)});
-document.addEventListener('change',e=>{if(e.target.matches('select,input[type=date],input[type=number]'))onEdit(e)});
+document.addEventListener('change',e=>{if(e.target.matches('select,input[type=date],input[type=number],input[type=time]'))onEdit(e)});
 function lbShow(){const lb=$('#lb');if(!LB){lb.hidden=true;return}const arr=photosAt(LB.path);if(!arr.length){LB=null;lb.hidden=true;return}
  LB.i=Math.max(0,Math.min(LB.i,arr.length-1));const p=arr[LB.i],im=lb.querySelector('img');if(p.pid)im.dataset.pid=p.pid;else im.removeAttribute('data-pid');im.src=src(p);
  $('#lbn').textContent=arr.length>1?`${LB.i+1} / ${arr.length}`:'';lb.querySelectorAll('.lbnav').forEach(x=>x.hidden=arr.length<2);lb.querySelector('[data-act=lbmain]').hidden=LB.i===0||arr.length<2;
@@ -716,7 +808,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='newdog'){const n=DEF(uid());D[n.id]=n;useDog(n.id);sched();location.hash==='#cover'||!location.hash?renderAll():(location.hash='cover');const i=document.querySelector('[data-p="profile.name"]');if(i)i.focus()}
  else if(a==='font'){S.cover.font=b.dataset.k;sched();renderAll()}
  else if(a==='illust'){S.cover.illust=b.dataset.k;sched();renderAll()}
- else if(a==='deldog'){const g=D[curId];[g.cover.photo,...g.ins.photos,...['places','docs','growth','trims'].flatMap(k=>g[k].flatMap(x=>x.photos||[]))].forEach(delPhoto);
+ else if(a==='deldog'){const g=D[curId];Object.values(DIARY).filter(x=>x.dog===curId).forEach(x=>{(x.photos||[]).forEach(delPhoto);delete DIARY[x.id];dDirty.delete(x.id);dDel.add(x.id)});[g.cover.photo,...g.ins.photos,...['places','docs','growth','trims'].flatMap(k=>g[k].flatMap(x=>x.photos||[]))].forEach(delPhoto);
   delete D[curId];dirtyIds.delete(curId);delIds.add(curId);useDog(null);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,300);location.hash='cover';renderAll()}
  else if(a==='color'){S.cover.color=b.dataset.k;sched();renderAll()}
  else if(a==='coverphoto')choose(p=>{delPhoto(S.cover.photo);S.cover.photo=p},true);
@@ -725,6 +817,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='done'){EDIT.delete(b.dataset.key);renderAll()}
  else if(a==='docf'){DOCF=b.dataset.k;renderAll()}
  else if(a==='grf'){GRF=b.dataset.k;renderAll()}
+ else if(a==='add'&&b.dataset.k==='diary'){const it={id:uid(),dog:curId,date:b.dataset.date||today(),time:nowTime(),title:'',body:'',tags:[],photos:[],created:Date.now()};DIARY[it.id]=it;const key='diary:'+it.id;EDIT.add(key);SHEET={k:'diary',id:it.id};schedDiary(it.id);renderAll();const f=document.querySelector('#shc [data-d=title]');if(f)f.focus({preventScroll:true})}
+ else if(a==='dview'){DVIEW=b.dataset.v;renderAll()}
+ else if(a==='dmon'){const [y,m]=DMONTH.split('-').map(Number),t=new Date(y,m-1+(+b.dataset.n),1);DMONTH=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}`;renderAll()}
+ else if(a==='dday'){DSEL=DSEL===b.dataset.d?null:b.dataset.d;renderAll()}
+ else if(a==='dtag'){const it=DIARY[b.dataset.id];if(it){const t=b.dataset.t,tg=it.tags||(it.tags=[]);const k=tg.indexOf(t);k<0?tg.push(t):tg.splice(k,1);b.setAttribute('aria-pressed',String(k<0));schedDiary(it.id)}}
+ else if(a==='ddel'){const it=DIARY[b.dataset.id];if(it){(it.photos||[]).forEach(delPhoto);delete DIARY[it.id];dDirty.delete(it.id);dDel.add(it.id);EDIT.delete('diary:'+it.id);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,300)}SHEET=null;renderAll()}
  else if(a==='add'){const k=b.dataset.k,it={id:uid()};
   if(k==='docs'){it.cat=b.dataset.cat||'混合ワクチン';DOCF='all'}
   if(k==='places')it.type=b.dataset.type||'動物病院';
@@ -738,13 +836,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   const idx=S[k].length-1,box=k==='weights'?document.querySelector(`[data-l="weights"][data-i="${idx}"][data-f="kg"]`):document.querySelector(`[data-id="${CSS.escape(key)}"]`);
   if(box){box.scrollIntoView({block:'center'});const f=box.matches('input')?box:box.querySelector('input:not([type=date]),textarea');if(f)f.focus({preventScroll:true})}}
  else if(a==='del'){const k=b.dataset.k,it=S[k].splice(+b.dataset.i,1)[0];if(it){(it.photos||[]).forEach(delPhoto);EDIT.delete(k+':'+it.id);OPEN.delete(k+':'+it.id)}sched();renderAll()}
- else if(a==='addphoto'){const path=b.dataset.path;choose(p=>photosAt(path).push(p),false)}
+ else if(a==='addphoto'){const path=b.dataset.path;choose(p=>{photosAt(path).push(p);if(path.startsWith('diary:'))schedDiary(path.slice(6))},false)}
  else if(a==='zoom'){LB={path:b.dataset.path,i:+b.dataset.i};lbShow();$('#lb [data-act=lbclose]').focus()}
  else if(a==='lbprev')lbMove(-1);
  else if(a==='lbnext')lbMove(1);
- else if(a==='lbdel'){const arr=photosAt(LB.path),p=arr.splice(LB.i,1)[0];delPhoto(p);sched();renderAll();lbShow()}
+ else if(a==='lbdel'){const arr=photosAt(LB.path),p=arr.splice(LB.i,1)[0];delPhoto(p);touch(LB.path);renderAll();lbShow()}
  else if(a==='lbclose'){LB=null;lbShow()}
- else if(a==='lbmain'){const arr=photosAt(LB.path);if(LB.i>0){arr.unshift(arr.splice(LB.i,1)[0]);LB.i=0;sched();renderAll();lbShow()}}
+ else if(a==='lbmain'){const arr=photosAt(LB.path);if(LB.i>0){arr.unshift(arr.splice(LB.i,1)[0]);LB.i=0;touch(LB.path);renderAll();lbShow()}}
  else if(a==='open'){SHEET={k:b.dataset.k,id:b.dataset.id};renderSheet()}
  else if(a==='shclose'){SHEET=null;renderAll()}});
 $('#menu').addEventListener('click',e=>{if(e.target.id==='menu')menuShow(false)});
@@ -756,7 +854,7 @@ document.addEventListener('keydown',e=>{if(!$('#menu').hidden&&e.key==='Escape')
 /* ---------- 起動 ---------- */
 let lastCur=null;try{lastCur=localStorage.getItem('dogbook-cur')}catch(e){}
 const editing=()=>document.activeElement&&document.activeElement.matches('input,textarea,select');
-function start(){unsubs.forEach(u=>u());unsubs=[];D={};O={};loaded=false;db=true;status('読み込み中…');
+function start(){unsubs.forEach(u=>u());unsubs=[];D={};O={};DIARY={};loaded=false;db=true;status('読み込み中…');
  const tm=setTimeout(()=>{if(!loaded)status('データにつながりません',true)},10000);
  unsubs.push(onSnapshot(collection(fs,'dogs'),q=>{if(!q.metadata.fromCache)clearTimeout(tm);
   const first=!loaded;loaded=true;
@@ -765,6 +863,7 @@ function start(){unsubs.forEach(u=>u());unsubs=[];D={};O={};loaded=false;db=true
   dirtyIds.forEach(id=>{if(D[id]&&!next[id])next[id]=D[id]});
   D=next;useDog(first?lastCur:curId);renderAll();if(first)status(q.metadata.fromCache?'オフラインで表示中':'保存しました')
  },err=>{clearTimeout(tm);denied(err)}));
+ unsubs.push(onSnapshot(collection(fs,'diary'),q=>{const next={};q.docs.forEach(x=>{if(dDel.has(x.id))return;next[x.id]=dDirty.has(x.id)&&DIARY[x.id]?DIARY[x.id]:{...x.data(),id:x.id}});dDirty.forEach(id=>{if(DIARY[id]&&!next[id])next[id]=DIARY[id]});DIARY=next;if(!editing()&&S&&(cur()==='diary'||(SHEET&&SHEET.k==='diary')))renderAll()},err=>{if(err&&err.code==='permission-denied')status('日記の保存先が未設定です（ルールの更新が必要）',true)}));
  unsubs.push(onSnapshot(doc(fs,'shared','owner'),s=>{if(s.exists()&&!ownerDirty&&!editing()){O={...s.data()};if(cur()==='owner')renderAll()}},()=>{}))}
 function denied(err){if(err&&err.code==='permission-denied'){$('#loginerr').textContent='このGoogleアカウントは家族として登録されていません。管理者に追加してもらってね。';$('#login').hidden=false;signOut(auth)}else status('読み込みできませんでした',true)}
 $('#signin').addEventListener('click',async()=>{$('#loginerr').textContent='';const pv=new GoogleAuthProvider();pv.setCustomParameters({prompt:'select_account'});
