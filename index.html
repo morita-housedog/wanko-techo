@@ -10,6 +10,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="愛犬手帳">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Kosugi+Maru&family=Klee+One:wght@400;600&family=Yomogi&family=Hachi+Maru+Pop&family=Noto+Serif+JP:wght@400;700;900&display=swap">
 <style>
@@ -150,6 +152,63 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 .dv h3{font-size:21px;margin:4px 0 8px;overflow-wrap:anywhere}
 .dv .dbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin:0}
 .dv textarea.big{min-height:180px;line-height:1.7}
+/* おさんぽ */
+.whero{position:relative;background:var(--c);color:var(--on);border-radius:22px;padding:18px 18px 16px;margin:56px 0 14px;box-shadow:0 14px 30px -20px rgba(60,35,10,.6)}
+.whero img{position:absolute;right:14px;bottom:calc(100% - 26px);width:118px;height:auto;pointer-events:none}
+.wh1{font-size:13px;font-weight:700;opacity:.9;padding-right:110px;display:block}
+.wlv{display:flex;align-items:baseline;gap:10px}.wlv b{font-size:36px;font-weight:900;line-height:1.1}.wlv small{font-size:14px;font-weight:700}
+.wxp{height:12px;background:color-mix(in srgb,var(--on) 25%,transparent);border-radius:99px;overflow:hidden;margin-top:8px}.wxp i{display:block;height:100%;background:var(--on);border-radius:99px;transition:width .6s}
+.wxpt{font-size:12px;margin-top:4px}
+.wzk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wzk div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center}
+.wzk svg{width:38px;height:38px}.wzk .none svg{filter:grayscale(1);opacity:.3}
+.wzk span{display:block;font-size:10px;font-weight:700;line-height:1.3;min-height:2.6em}.wzk b{font-size:15px}
+.wset{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);flex-wrap:wrap;margin-top:8px}
+.wset input[type=number]{width:90px}
+.wstart{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));z-index:12;min-height:58px;width:min(calc(100% - 32px),420px);font-size:19px;border-radius:16px;box-shadow:0 10px 22px -8px rgba(0,0,0,.45)}
+#p-walk{padding-bottom:70px}
+#p-walk .h2dog{display:none}
+#walk{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;background:#e8e2d6}
+#walk[hidden]{display:none}
+#wmapL{flex:1;z-index:1}
+.wtop{position:absolute;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));z-index:500;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:rgba(255,255,255,.95);color:#3a2f25;border-radius:18px;padding:8px 6px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.wtop div{text-align:center}.wtop span{display:block;font-size:11px;color:#7d6f62;font-weight:700}.wtop b{font-size:19px;font-weight:900;line-height:1.2;white-space:nowrap}.wtop b small{font-size:11px;margin-left:1px}
+.wgps{position:absolute;left:12px;top:calc(max(10px,env(safe-area-inset-top)) + 72px);z-index:500;font-size:12px;background:rgba(59,42,28,.82);color:#fff;border-radius:99px;padding:3px 10px}
+.wpanel{position:relative;z-index:600;background:var(--card);border-radius:22px 22px 0 0;padding:12px 16px max(14px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px -12px rgba(0,0,0,.3)}
+.wwho{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.wwho span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 22%,var(--card));border-radius:99px;padding:2px 10px 2px 2px}
+.wwho img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--bg)}
+.wnear{display:flex;align-items:center;gap:12px}
+.warrow{width:52px;height:52px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.warrow svg{width:28px;height:28px;transition:transform .4s}
+.wnear b{font-size:17px;display:block}.wnear small{color:var(--sub);font-size:13px}
+.wleft{display:flex;gap:4px;margin-left:auto}.wleft i{width:12px;height:12px;border-radius:50%;background:var(--cd)}.wleft i.got{background:var(--line)}
+.wacts{display:flex;gap:8px;margin-top:12px}.wacts .btn{flex:1;min-height:50px}
+.wdbg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.wdbg span{font-size:11px;color:var(--sub);width:100%}.wdbg .btn{min-height:40px;font-size:14px}
+.wtreat{filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));animation:wbob 1.6s ease-in-out infinite}
+@keyframes wbob{50%{transform:translateY(-5px)}}
+.wme{width:22px;height:22px;border-radius:50%;background:#3D8BD4;border:4px solid #fff;animation:wpulse 1.8s infinite}
+@keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(61,139,212,.6)}70%{box-shadow:0 0 0 16px rgba(61,139,212,0)}100%{box-shadow:0 0 0 0 rgba(61,139,212,0)}}
+#wmodal{position:fixed;inset:0;z-index:40;background:rgba(40,25,10,.55);display:grid;place-items:center;padding:20px}
+#wmodal[hidden]{display:none}
+.wmbox{background:var(--card);border-radius:26px;padding:26px 22px 20px;max-width:360px;width:100%;text-align:center;position:relative;animation:wpop .35s cubic-bezier(.2,1.4,.5,1)}
+@keyframes wpop{from{transform:scale(.7);opacity:0}}
+.wmbox h3{margin:0;font-size:23px;font-weight:900;color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff))}
+.wmbox p{margin:6px 0 16px;color:var(--sub)}
+.wmbox .btn{width:100%;margin-top:6px}
+.wmbox .wbig{width:110px;height:110px;margin:-4px auto 6px;display:block}
+.wmbox .wdog{width:120px;height:auto;margin:-60px auto 4px;display:block}
+.wsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 14px}
+.wsum div{background:var(--bg);border-radius:14px;padding:8px}.wsum span{display:block;font-size:12px;color:var(--sub)}.wsum b{font-size:19px}
+.wconf{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:26px}
+.wconf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:wfall 1.4s ease-in forwards}
+@keyframes wfall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+.wpick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 16px}
+.wpick button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 16px 4px 4px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;color:var(--ink)}
+.wpick button img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--bg)}
+.wpick button[aria-pressed=true]{border-color:var(--cd);background:color-mix(in srgb,var(--c) 22%,var(--card))}
+#wsmap{height:240px;border-radius:14px;overflow:hidden;margin-bottom:12px;z-index:1}
+@media(prefers-reduced-motion:reduce){.wtreat,.wme,.wmbox,.wconf i{animation:none}}
 /* メニュー */
 .mbtn{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--on) 20%,transparent);color:var(--on);border:0;border-radius:99px;padding:4px 12px 4px 9px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -326,7 +385,7 @@ th{font-size:13px;color:var(--sub)}
   <div class="hd"><h1 id="appname">愛犬手帳</h1><span id="st">読み込み中…</span><button type="button" class="mbtn" data-act="menu" aria-label="メニューを開く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>メニュー</button></div>
   <div id="dogs" class="dogs" aria-label="わんこを切りかえ"></div>
   <nav id="nav">
-    <a href="#cover">表紙</a><a href="#profile">自己紹介</a><a href="#growth">成長記録</a><a href="#diary">日記</a><a href="#owner">保護者</a><a href="#care">病院・トリミング</a><a href="#food">ごはん</a><a href="#meds">お薬</a><a href="#docs">証明書・診察券</a><a href="#insurance">ペット保険</a><a href="#weight">体重の記録</a><a href="#sizes">体のサイズ</a><a href="#visits">通院の記録</a><a href="#trims">トリミングの記録</a>
+    <a href="#cover">表紙</a><a href="#profile">自己紹介</a><a href="#growth">成長記録</a><a href="#diary">日記</a><a href="#walk">おさんぽ</a><a href="#owner">保護者</a><a href="#care">病院・トリミング</a><a href="#food">ごはん</a><a href="#meds">お薬</a><a href="#docs">証明書・診察券</a><a href="#insurance">ペット保険</a><a href="#weight">体重の記録</a><a href="#sizes">体のサイズ</a><a href="#visits">通院の記録</a><a href="#trims">トリミングの記録</a>
   </nav>
 </header>
 <main>
@@ -343,11 +402,24 @@ th{font-size:13px;color:var(--sub)}
   <section id="p-sizes" hidden></section>
   <section id="p-growth" hidden></section>
   <section id="p-diary" hidden></section>
+  <section id="p-walk" hidden></section>
   <section id="p-visits" hidden></section>
   <section id="p-trims" hidden></section>
 </main>
 <footer class="ft" aria-hidden="true"><div class="fdogs"><img src="dog-a.webp" alt="" width="360" height="300"><img src="dog-b.webp" alt="" width="360" height="354"><img src="dog-c.webp" alt="" width="360" height="331"></div><div class="fband">愛犬手帳<small>今日もいっしょに、いい一日を。</small></div></footer>
 <div id="menu" hidden role="dialog" aria-label="メニュー"><div class="mp"><div class="mtop"><img class="mdog" src="dog-c.webp" alt="" width="360" height="331"><b id="mttl">メニュー</b><button type="button" class="btn" data-act="menuclose">閉じる</button></div><div id="mlist"></div><button type="button" class="btn ghost" data-act="signout" style="width:100%;margin-top:22px">ログアウト</button></div></div>
+<div id="walk" hidden>
+  <div id="wmapL" role="application" aria-label="おさんぽマップ"></div>
+  <div class="wtop" aria-live="polite"><div><span>きょり</span><b id="wDist">0<small>m</small></b></div><div><span>歩数めやす</span><b id="wSteps">0</b></div><div><span>消費</span><b id="wKcal">0<small>kcal</small></b></div><div><span>時間</span><b id="wTime">0:00</b></div></div>
+  <div class="wgps" id="wgps">GPSをさがしています…</div>
+  <div class="wpanel">
+    <div class="wwho" id="wwho"></div>
+    <div class="wnear"><div class="warrow"><svg id="warr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 16-6-4-6 4z" fill="var(--cd)"/></svg></div><div><b id="wnName">おやつをさがそう</b><small id="wnDist">現在地を取得中…</small></div><div class="wleft" id="wleft" aria-label="残りのおやつ"></div></div>
+    <div class="wacts"><button type="button" class="btn ghost" data-act="wcenter">現在地へ</button><button type="button" class="btn" data-act="wstop">散歩終了</button></div>
+    <div class="wdbg" id="wdbgP" hidden><span>デバッグ用</span><button type="button" class="btn ghost" data-act="wnear">近づいたことにする</button><button type="button" class="btn ghost" data-act="wsim" id="wsimB">テスト歩行 OFF</button></div>
+  </div>
+</div>
+<div id="wmodal" hidden role="dialog" aria-modal="true"><div class="wmbox" id="wmbox"></div></div>
 <div id="sheet" hidden role="dialog" aria-label="記録の詳細"><div class="sh"><div class="shtop"><button type="button" class="btn" data-act="shclose">閉じる</button></div><div id="shc"></div></div></div>
 <div id="lb" hidden role="dialog" aria-label="写真の拡大表示"><div class="lbbar"><span id="lbn"></span><button type="button" class="btn ghost" data-act="lbmain">メイン写真にする</button><button type="button" class="btn del" data-act="lbdel" data-confirm>この写真を削除</button><button class="btn" type="button" data-act="lbclose">閉じる</button></div>
 <div class="lbimg"><img alt="拡大写真"><button type="button" class="lbnav prev" data-act="lbprev" aria-label="前の写真">‹</button><button type="button" class="lbnav next" data-act="lbnext" aria-label="次の写真">›</button></div></div>
@@ -439,7 +511,9 @@ const YEARLY=['混合ワクチン','狂犬病予防注射'];
 let D={},O={},curId=null,S=null,db=null,loaded=false,unsubs=[],saving=false,again=false,tmr=null,pick=null;
 const dirtyIds=new Set(),delIds=new Set();let ownerDirty=false;
 let DIARY={},DVIEW='list',DQ='',DSEL=null,DMONTH=new Date().toLocaleDateString('sv').slice(0,7);const dDirty=new Set(),dDel=new Set();
-const isDirty=()=>dirtyIds.size||delIds.size||ownerDirty||dDirty.size||dDel.size;
+let WALKS={};const wDirty=new Set(),wDel=new Set();
+const isDirty=()=>dirtyIds.size||delIds.size||ownerDirty||dDirty.size||dDel.size||wDirty.size||wDel.size;
+function schedWalk(id){wDirty.add(id);clearTimeout(tmr);tmr=setTimeout(flush,700)}
 function schedDiary(id){dDirty.add(id);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,700)}
 const touch=path=>{if(path&&path.startsWith('diary:'))schedDiary(path.slice(6));else sched()};
 const dogList=()=>Object.values(D).sort((a,b)=>(a.created||0)-(b.created||0));
@@ -473,12 +547,14 @@ function merge(d,id){const b=DEF(id);if(!d||typeof d!=='object')return b;if(d.cr
 /* ---------- 保存 ---------- */
 function sched(owner){if(owner)ownerDirty=true;else dirtyIds.add(curId);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,700)}
 function flush(){if(!db)return;
- const ids=[...dirtyIds],dels=[...delIds],ow=ownerDirty,dids=[...dDirty],ddels=[...dDel];dirtyIds.clear();ownerDirty=false;dDirty.clear();
+ const ids=[...dirtyIds],dels=[...delIds],ow=ownerDirty,dids=[...dDirty],ddels=[...dDel],wids=[...wDirty],wdels=[...wDel];dirtyIds.clear();ownerDirty=false;dDirty.clear();wDirty.clear();
  const jobs=[...dels.map(id=>deleteDoc(doc(fs,'dogs',id)).then(()=>delIds.delete(id))),
   ...ids.filter(id=>D[id]).map(id=>setDoc(doc(fs,'dogs',id),JSON.parse(JSON.stringify(D[id])))),
   ...(ow?[setDoc(doc(fs,'shared','owner'),{...O})]:[]),
   ...ddels.map(id=>deleteDoc(doc(fs,'diary',id)).then(()=>dDel.delete(id))),
-  ...dids.filter(id=>DIARY[id]).map(id=>setDoc(doc(fs,'diary',id),JSON.parse(JSON.stringify(DIARY[id]))))];
+  ...dids.filter(id=>DIARY[id]).map(id=>setDoc(doc(fs,'diary',id),JSON.parse(JSON.stringify(DIARY[id])))),
+  ...wdels.map(id=>deleteDoc(doc(fs,'walks',id)).then(()=>wDel.delete(id))),
+  ...wids.filter(id=>WALKS[id]).map(id=>setDoc(doc(fs,'walks',id),JSON.parse(JSON.stringify(WALKS[id]))))];
  if(!navigator.onLine)status('オフライン：つながったら自動で保存します');
  Promise.all(jobs).then(()=>{if(!isDirty())status('保存しました')}).catch(e=>{status(e&&e.code==='permission-denied'?'保存する権限がありません':'保存できませんでした',true)})}
 
@@ -626,7 +702,109 @@ function diaryCard(it){const id='diary:'+it.id,ph=it.photos||[],ed=EDIT.has(id),
  <div class="in"><p class="dmeta">${esc(it.date?fmt(it.date)+'（'+wdOf(it.date)+'）':'日付未入力')} ${esc(it.time||'')}</p>${tags.length?`<div class="dtags">${tags.map(t=>`<span class="dtag">${esc(t)}</span>`).join('')}</div>`:''}
  <h3>${esc(it.title||'（無題）')}</h3>${it.body?`<p class="dbody">${esc(it.body)}</p>`:''}${ph.length>1?gallery(ph,id):''}
  <div class="row" style="margin-top:14px"><button type="button" class="btn ghost" data-act="edit" data-key="${esc(id)}">編集する</button></div></div></article>`}
-function renderSheet(){const sh=$('#sheet');if(!SHEET){sh.hidden=true;document.body.style.overflow='';return}
+/* ---------- おさんぽ ---------- */
+const WTR=[
+ {k:'bone',n:'ほねガム',pt:10,svg:'<path d="M14 20a6 6 0 1 1 8-8l20 20a6 6 0 1 1 8 8 6 6 0 1 1-8 8L22 28a6 6 0 1 1-8-8z" fill="#F6E3C0" stroke="#B5844A" stroke-width="3"/>'},
+ {k:'jerky',n:'ささみジャーキー',pt:15,svg:'<path d="M12 40c4-14 14-26 30-30 6-1 9 3 7 8-4 14-14 26-30 30-6 2-10-2-7-8z" fill="#C8693A" stroke="#7C3A17" stroke-width="3"/><path d="M22 36c6-6 12-12 18-18" stroke="#E9A276" stroke-width="3" stroke-linecap="round"/>'},
+ {k:'cookie',n:'わんこクッキー',pt:12,svg:'<circle cx="32" cy="32" r="20" fill="#E8B66B" stroke="#9A6A2A" stroke-width="3"/><ellipse cx="32" cy="36" rx="7" ry="6" fill="#9A6A2A"/><circle cx="23" cy="27" r="3.2" fill="#9A6A2A"/><circle cx="29" cy="22" r="3.2" fill="#9A6A2A"/><circle cx="35" cy="22" r="3.2" fill="#9A6A2A"/><circle cx="41" cy="27" r="3.2" fill="#9A6A2A"/>'},
+ {k:'cheese',n:'チーズ',pt:20,svg:'<path d="M10 42l38-22v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#FFD54A" stroke="#C99A00" stroke-width="3" stroke-linejoin="round"/><path d="M10 42l38-22-10-6z" fill="#FFE68A" stroke="#C99A00" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="40" r="3" fill="#E5B400"/><circle cx="36" cy="38" r="4" fill="#E5B400"/>'},
+ {k:'imo',n:'さつまいも',pt:25,svg:'<path d="M14 44c-4-6 2-18 14-26s24-8 24 0-6 16-18 22-16 10-20 4z" fill="#8E3E78" stroke="#5B2050" stroke-width="3"/><path d="M50 16l6-6" stroke="#4F8A3A" stroke-width="4" stroke-linecap="round"/>'}];
+const wSvg=(t,s)=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">${t.svg}</svg>`;
+const LVX=xp=>Math.floor(Math.sqrt(Math.max(0,xp)/40))+1,XPF=l=>40*(l-1)*(l-1),STRIDE=0.7;
+const kcalW=m=>(+O.weight||55)*(m/1000)*0.5;
+const wDur=s=>`${Math.floor(s/60)}分${String(Math.floor(s%60)).padStart(2,'0')}秒`;
+const dogWalks=id=>Object.values(WALKS).filter(w=>(w.dogs||[]).includes(id)).sort((a,b)=>(b.start||0)-(a.start||0));
+const walkPts=w=>Object.entries(w.treats||{}).reduce((a,[k,n])=>a+((WTR.find(t=>t.k===k)||{pt:0}).pt)*n,0)+(w.m||0)/100;
+function dogStats(id){const ws=dogWalks(id),tr={};let m=0,xp=0;ws.forEach(w=>{m+=w.m||0;xp+=walkPts(w);Object.entries(w.treats||{}).forEach(([k,n])=>tr[k]=(tr[k]||0)+n)});return{ws,m,xp,tr,tc:Object.values(tr).reduce((a,b)=>a+b,0)}}
+const dogAv=id=>{const g=D[id];return g&&g.cover.photo?src(g.cover.photo):`dog-${['a','b','c'].includes(g&&g.cover.illust)?g.cover.illust:ILLUST[Math.max(0,dogList().findIndex(x=>x.id===id))%3]}.webp`};
+const dogAvPid=id=>{const g=D[id];return g&&g.cover.photo?pidAttr(g.cover.photo):''};
+const wDbg=()=>{try{return localStorage.getItem('walk-dbg')!=='0'}catch(e){return true}};
+function wrow(w){const d=new Date(w.start||0),others=(w.dogs||[]).filter(x=>x!==curId).map(x=>D[x]&&D[x].profile.name).filter(Boolean),wd=WD[d.getDay()];
+ return `<button type="button" class="dr" data-act="open" data-k="walk" data-id="${esc(w.id)}"><span class="dd${wd==='日'?' sun':wd==='土'?' sat':''}"><em>${wd}</em><b>${d.getDate()}</b><small>${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</small></span><span class="dx"><b>${((w.m||0)/1000).toFixed(2)} km・${wDur(w.sec||0)}</b><span>おやつ ${w.got||0}個${others.length?'・'+esc(others.join('・'))+'もいっしょ':''}${w.status==='walking'?'・記録の途中':''}</span></span></button>`}
+function walkCard(w){const d=new Date(w.start||0),tr=Object.entries(w.treats||{});
+ return `<article class="gr"><div class="in"><div id="wsmap"${(w.route||[]).length>3?'':' hidden'}></div><p class="dmeta">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}） ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</p>
+ <h3>${((w.m||0)/1000).toFixed(2)} km のおさんぽ</h3>
+ ${tgroup('',[tile('時間',esc(wDur(w.sec||0))),tile('歩数めやす',esc(Math.round((w.m||0)/STRIDE).toLocaleString())),tile('消費カロリー',esc(Math.round(kcalW(w.m||0)))+' kcal'),tile('見つけたおやつ',esc(w.got||0)+' 個'),tile('いっしょに歩いた子',esc((w.dogs||[]).map(x=>D[x]&&D[x].profile.name).filter(Boolean).join('・')),1)])}
+ ${tr.length?`<div class="wzk" style="margin-top:10px">${tr.map(([k,n])=>{const t=WTR.find(x=>x.k===k);return t?`<div>${wSvg(t,38)}<span>${t.n}</span><b>${n}</b></div>`:''}).join('')}</div>`:''}
+ <div class="row" style="margin-top:14px"><button type="button" class="btn" data-act="wdiary" data-id="${esc(w.id)}">日記に残す</button><button type="button" class="btn del" data-act="wdel" data-id="${esc(w.id)}" data-confirm>この記録を削除</button></div></div></article>`}
+let SMAP=null;
+function sheetMap(w){if(SMAP){SMAP.remove();SMAP=null}const el=$('#wsmap');if(!el||el.hidden||!window.L)return;const r=w.route||[],pts=[];for(let i=0;i+1<r.length;i+=2)pts.push([r[i],r[i+1]]);
+ SMAP=window.L.map(el,{zoomControl:false,attributionControl:true,dragging:true});window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(SMAP);
+ const ln=window.L.polyline(pts,{color:'#F08A24',weight:5}).addTo(SMAP);window.L.circleMarker(pts[0],{radius:6,color:'#fff',weight:3,fillColor:'#2E9B5E',fillOpacity:1}).addTo(SMAP);window.L.circleMarker(pts[pts.length-1],{radius:6,color:'#fff',weight:3,fillColor:'#D0452F',fillOpacity:1}).addTo(SMAP);
+ SMAP.fitBounds(ln.getBounds(),{padding:[20,20]})}
+/* 計算 */
+const WR=6371000,wrad=d=>d*Math.PI/180;
+function wdist(a,b){const dLa=wrad(b[0]-a[0]),dLo=wrad(b[1]-a[1]),x=Math.sin(dLa/2)**2+Math.cos(wrad(a[0]))*Math.cos(wrad(b[0]))*Math.sin(dLo/2)**2;return 2*WR*Math.asin(Math.sqrt(x))}
+function wbear(a,b){const y=Math.sin(wrad(b[1]-a[1]))*Math.cos(wrad(b[0])),x=Math.cos(wrad(a[0]))*Math.sin(wrad(b[0]))-Math.sin(wrad(a[0]))*Math.cos(wrad(b[0]))*Math.cos(wrad(b[1]-a[1]));return (Math.atan2(y,x)*180/Math.PI+360)%360}
+const WDIR=['北','北東','東','南東','南','南西','西','北西'];
+function woff(p,m,deg){const b=wrad(deg);return [p[0]+m*Math.cos(b)/111320,p[1]+m*Math.sin(b)/(111320*Math.cos(wrad(p[0])))]}
+/* 音 */
+let AC=null;
+function waudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function wtone(f,t,d,type,g){const ac=AC;if(!ac)return;const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function fanfare(big){const ac=waudio();if(!ac)return;const t=ac.currentTime+.05;
+ const seq=big?[[523.25,0,.15],[659.25,.15,.15],[783.99,.3,.15],[1046.5,.45,.5],[783.99,.75,.12],[1046.5,.87,.7]]:[[783.99,0,.12],[987.77,.12,.12],[1174.66,.24,.12],[1567.98,.36,.45]];
+ seq.forEach(([f,s,d])=>{wtone(f,t+s,d,'square',.07);wtone(f,t+s,d,'triangle',.16)});const end=big?.87:.36;[523.25,659.25,783.99].forEach(f=>wtone(f*(big?2:1),t+end,.8,'sine',.08))}
+/* 散歩 */
+let CW=null,WMAP=null,wMe=null,wLine=null,wRing=null,wTreats=[],wLast=null,wWatch=null,wTimer=null,wSim=null,wSimPos=null,wFollow=true,wLock=null,wLv0={};
+const wIconMe=()=>window.L.divIcon({className:'',html:'<div class="wme"></div>',iconSize:[22,22],iconAnchor:[11,11]});
+const wIconT=t=>window.L.divIcon({className:'wtreat',html:wSvg(t,46),iconSize:[46,46],iconAnchor:[23,23]});
+let WMODAL_CB=null;
+function wshow(html,cb){$('#wmbox').innerHTML=html;$('#wmodal').hidden=false;WMODAL_CB=cb||null;const b=$('#wmbox [data-close]');b&&b.focus()}
+const wconf=()=>{const c=['#F08A24','#FFD54A','#3D8BD4','#E85A8A','#2E9B5E'];return `<div class="wconf" aria-hidden="true">${Array.from({length:24},(_,i)=>`<i style="left:${Math.random()*100}%;background:${c[i%5]};animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`).join('')}</div>`};
+function wPick(){const sel=new Set([curId]);
+ const draw=()=>`<h3>だれとおさんぽする？</h3><p>いっしょに歩く子をえらんでね</p><div class="wpick">${dogList().map(g=>`<button type="button" data-wpick="${esc(g.id)}" aria-pressed="${sel.has(g.id)}"><img src="${esc(dogAv(g.id))}"${dogAvPid(g.id)} alt="">${esc(g.profile.name||'名前未入力')}</button>`).join('')}</div><button type="button" class="btn" id="wgo">散歩開始</button><button type="button" class="btn ghost" data-close>やめる</button>`;
+ wshow(draw());hydrate();
+ $('#wmbox').onclick=e=>{const b=e.target.closest('[data-wpick]');if(b){const id=b.dataset.wpick;sel.has(id)?sel.size>1&&sel.delete(id):sel.add(id);b.setAttribute('aria-pressed',String(sel.has(id)));return}
+  if(e.target.id==='wgo'){$('#wmodal').hidden=true;$('#wmbox').onclick=null;startWalk([...sel])}}}
+function startWalk(dogs){if(!window.L){status('地図を読み込めませんでした。通信を確認してください',true);return}
+ waudio();CW={id:uid(),dogs,start:Date.now(),m:0,sec:0,got:0,treats:{},route:[],status:'walking'};WALKS[CW.id]=CW;wLv0={};dogs.forEach(id=>wLv0[id]=LVX(dogStats(id).xp));schedWalk(CW.id);
+ $('#walk').hidden=false;document.body.style.overflow='hidden';$('#wdbgP').hidden=!wDbg();wLast=null;wFollow=true;wTreats=[];
+ $('#wwho').innerHTML=dogs.map(id=>`<span><img src="${esc(dogAv(id))}"${dogAvPid(id)} alt="">${esc(D[id]?D[id].profile.name||'':'')}</span>`).join('');hydrate();
+ if(!WMAP){WMAP=window.L.map('wmapL',{zoomControl:false}).setView([35.681,139.767],16);window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(WMAP);WMAP.on('dragstart',()=>wFollow=false)}
+ else WMAP.eachLayer(l=>{if(!(l instanceof window.L.TileLayer))WMAP.removeLayer(l)});
+ wRing=null;setTimeout(()=>WMAP.invalidateSize(),60);wLine=window.L.polyline([],{color:'#F08A24',weight:6,opacity:.9,lineCap:'round'}).addTo(WMAP);wMe=null;wLeft();
+ $('#wDist').innerHTML='0<small>m</small>';$('#wSteps').textContent='0';$('#wKcal').innerHTML='0<small>kcal</small>';$('#wnName').textContent='おやつをさがそう';$('#wnDist').textContent='現在地を取得中…';
+ wTimer=setInterval(wTick,1000);wTick();
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wLock=l).catch(()=>{})}catch(e){}
+ if(!navigator.geolocation){$('#wgps').textContent='位置情報が使えません（テスト歩行で試せます）';return}
+ wWatch=navigator.geolocation.watchPosition(p=>{if(!wSim)wPos([p.coords.latitude,p.coords.longitude],p.coords.accuracy)},e=>{$('#wgps').textContent=e.code===1?'位置情報が許可されていません。設定から許可してください':'GPSが取得できません'},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
+function wSpawn(c){wTreats.forEach(x=>x.mk&&x.mk.remove());wTreats=[];if(wRing)wRing.remove();
+ for(let i=0;i<5;i++){const t=WTR[Math.floor(Math.random()*WTR.length)],p=woff(c,60+440*Math.sqrt(Math.random()),Math.random()*360);wTreats.push({t,p,got:false,mk:window.L.marker(p,{icon:wIconT(t),title:t.n}).addTo(WMAP)})}
+ wRing=window.L.circle(c,{radius:500,color:'#F08A24',weight:1.5,dashArray:'6 6',fill:false,interactive:false}).addTo(WMAP);wLeft()}
+const wLeft=()=>{$('#wleft').innerHTML=wTreats.map(x=>`<i class="${x.got?'got':''}"></i>`).join('')};
+function wPos(p,acc){if(!CW)return;const real=acc!=null;$('#wgps').textContent=real?`GPS精度 ±${Math.round(acc)}m`:'テスト歩行中';
+ if(!wMe){wMe=window.L.marker(p,{icon:wIconMe(),interactive:false,zIndexOffset:1000}).addTo(WMAP);WMAP.setView(p,16);wSpawn(p)}else wMe.setLatLng(p);
+ if(real&&acc>40&&wLast){wCheck(p);return}
+ if(wLast){const d=wdist(wLast,p);if(d<3){wCheck(p);return}if(d>60&&real){wLast=p;wCheck(p);return}CW.m+=d}
+ wLast=p;if(CW.route.length<3000)CW.route.push(+p[0].toFixed(6),+p[1].toFixed(6));wLine.addLatLng(p);if(wFollow)WMAP.panTo(p,{animate:true});
+ $('#wDist').innerHTML=CW.m<1000?`${Math.round(CW.m)}<small>m</small>`:`${(CW.m/1000).toFixed(2)}<small>km</small>`;$('#wSteps').textContent=Math.round(CW.m/STRIDE).toLocaleString();$('#wKcal').innerHTML=`${Math.round(kcalW(CW.m))}<small>kcal</small>`;
+ wCheck(p)}
+function wCheck(p){let best=null,bd=1e9;wTreats.forEach(x=>{if(x.got)return;const d=wdist(p,x.p);if(d<=25)wCollect(x);else if(d<bd){bd=d;best=x}});
+ if(!wTreats.length||wTreats.every(x=>x.got))return;
+ if(best){const br=wbear(p,best.p);$('#wnName').textContent=best.t.n;$('#wnDist').textContent=`${WDIR[Math.round(br/45)%8]}へ ${Math.round(bd)}m`;$('#warr').style.transform=`rotate(${br}deg)`}}
+function wCollect(x){if(x.got||!CW)return;x.got=true;x.mk.remove();wLeft();CW.got++;CW.treats[x.t.k]=(CW.treats[x.t.k]||0)+1;schedWalk(CW.id);
+ fanfare(false);try{navigator.vibrate&&navigator.vibrate([80,40,120])}catch(e){}
+ const names=CW.dogs.map(id=>D[id]&&D[id].profile.name).filter(Boolean).join('と'),all=wTreats.every(y=>y.got),here=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng]);
+ wshow(`${wconf()}<div class="wbig">${wSvg(x.t,110)}</div><h3>おやつゲット！</h3><p>${esc(names||'わんこ')}は「${x.t.n}」を見つけた！<br><b>+${x.t.pt}pt</b></p><button type="button" class="btn" data-close>やったね</button>`,()=>{if(all&&here){wSpawn(here);wCheck(here);$('#wnName').textContent='新しいおやつが登場！'}wLvCheck()})}
+function wLvCheck(){const ups=CW?CW.dogs.filter(id=>LVX(dogStats(id).xp)>wLv0[id]):[];if(!ups.length)return;
+ ups.forEach(id=>wLv0[id]=LVX(dogStats(id).xp));fanfare(true);
+ wshow(`${wconf()}<img class="wdog" src="${esc(dogAv(ups[0]))}"${dogAvPid(ups[0])} alt="" style="border-radius:50%;width:110px;height:110px;object-fit:cover;margin-top:-70px;border:4px solid #fff"><h3>レベルアップ！</h3><p>${ups.map(id=>`${esc(D[id].profile.name||'')} は <b>Lv.${wLv0[id]}</b>`).join('<br>')} になった！</p><button type="button" class="btn" data-close>すごい！</button>`);hydrate()}
+function wTick(){if(!CW)return;CW.sec=(Date.now()-CW.start)/1000;const s=CW.sec;$('#wTime').textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;if(Math.floor(s)%30===0)schedWalk(CW.id)}
+function wStopSim(){if(wSim){clearInterval(wSim);wSim=null;$('#wsimB').textContent='テスト歩行 OFF'}}
+function stopWalk(){if(!CW)return;if(wWatch!==null)navigator.geolocation.clearWatch(wWatch);wWatch=null;clearInterval(wTimer);wStopSim();try{wLock&&wLock.release()}catch(e){}
+ CW.sec=Math.round((Date.now()-CW.start)/1000);CW.m=Math.round(CW.m);CW.status='done';const w=CW;schedWalk(w.id);
+ wshow(`<img class="wdog" src="${esc(dogAv(w.dogs[0]))}"${dogAvPid(w.dogs[0])} alt="" style="border-radius:50%;width:110px;height:110px;object-fit:cover;margin-top:-70px;border:4px solid #fff"><h3>おつかれさま！</h3><div class="wsum"><div><span>きょり</span><b>${(w.m/1000).toFixed(2)}km</b></div><div><span>時間</span><b>${wDur(w.sec)}</b></div><div><span>歩数めやす</span><b>${Math.round(w.m/STRIDE).toLocaleString()}</b></div><div><span>消費カロリー</span><b>${Math.round(kcalW(w.m))}kcal</b></div><div style="grid-column:1/-1"><span>見つけたおやつ</span><b>${w.got}個</b>・きょりボーナス <b>+${Math.round(w.m/100)}pt</b></div></div>
+ <button type="button" class="btn" data-close data-then="diary">日記に残す</button><button type="button" class="btn ghost" data-close>とじる</button>`,then=>{wLvCheck();CW=null;$('#walk').hidden=true;document.body.style.overflow='';if(then==='diary')walkToDiary(w);else renderAll()});hydrate()}
+function walkToDiary(w){const d=new Date(w.start),dog=w.dogs.includes(curId)?curId:w.dogs[0];useDog(dog);
+ const names=Object.entries(w.treats||{}).map(([k,n])=>{const t=WTR.find(x=>x.k===k);return t?`${t.n}${n>1?'×'+n:''}`:''}).filter(Boolean).join('、');
+ const others=w.dogs.filter(x=>x!==dog).map(x=>D[x]&&D[x].profile.name).filter(Boolean);
+ const it={id:uid(),dog,date:d.toLocaleDateString('sv'),time:`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,title:`おさんぽ ${(w.m/1000).toFixed(1)}km`,
+  body:`${wDur(w.sec||0)}・${Math.round(w.m/STRIDE).toLocaleString()}歩くらい歩いたよ。${others.length?others.join('・')+'もいっしょ。':''}${names?'\nみつけたおやつ：'+names:''}`,tags:['おさんぽ'],photos:[],created:Date.now(),walk:w.id};
+ DIARY[it.id]=it;schedDiary(it.id);EDIT.add('diary:'+it.id);
+ const open=()=>{SHEET={k:'diary',id:it.id};renderAll()};if(location.hash!=='#diary'){location.hash='diary';setTimeout(open,60)}else open()}
+function renderSheet(){const sh=$('#sheet');if(SMAP&&(!SHEET||SHEET.k!=='walk')){SMAP.remove();SMAP=null}if(!SHEET){sh.hidden=true;document.body.style.overflow=CW?'hidden':'';return}
+ if(SHEET.k==='walk'){const w=WALKS[SHEET.id];if(!w){SHEET=null;return renderSheet()}$('#shc').innerHTML=walkCard(w);sh.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>sheetMap(w),30);return}
  if(SHEET.k==='diary'){const it=DIARY[SHEET.id];if(!it){SHEET=null;return renderSheet()}$('#shc').innerHTML=diaryCard(it);sh.hidden=false;document.body.style.overflow='hidden';hydrate();return}
  const i=S[SHEET.k].findIndex(x=>x.id===SHEET.id);if(i<0){SHEET=null;return renderSheet()}
  $('#shc').innerHTML=(SHEET.k==='growth'?growthCard:trimCard)(S[SHEET.k][i],i);sh.hidden=false;document.body.style.overflow='hidden';hydrate()}
@@ -700,6 +878,17 @@ sizes(){const ord=sorted('sizes'),M=[['背丈','height'],['首回り','neck'],['
   return `<div class="tile"><span>${n}</span><b>${cur?esc(cur[k]):'—'}<small>cm</small></b>${cur&&cur!==last?`<em>${esc(fmt(cur.date))}に測定</em>`:''}${df?`<em>前回から ${df>0?'+':''}${df}</em>`:''}</div>`}).join('')}</div>${last.memo?`<p class="cm" style="margin:8px 0 0">${esc(last.memo)}</p>`:''}</div>`:''}
  <button type="button" class="btn" data-act="add" data-k="sizes" style="margin-bottom:14px">＋ サイズを測った</button>
  ${ord.length?`<h3>これまでの記録</h3>${ord.map(i=>item('sizes',S.sizes[i],i)).join('')}`:'<div class="card note emp">まだありません。メジャーで測って記録しましょう。</div>'}`},
+walk(){const st=dogStats(curId),lv=LVX(st.xp),a=XPF(lv),b=XPF(lv+1),nm=S.profile.name||'この子',ws=st.ws.filter(w=>w.id!==(CW&&CW.id));
+ const by=new Map();ws.forEach(w=>{const d=new Date(w.start||0),k=`${d.getFullYear()}年${d.getMonth()+1}月`;if(!by.has(k))by.set(k,[]);by.get(k).push(w)});
+ return `<h2>おさんぽ</h2>
+ <div class="whero"><img src="${myDog()}" alt="" width="360" height="330"><span class="wh1">${esc(nm)}のおさんぽレベル</span><div class="wlv"><b>Lv.${lv}</b><small>${Math.round(st.xp)}pt</small></div><div class="wxp"><i style="width:${Math.min(100,(st.xp-a)/(b-a)*100)}%"></i></div><div class="wxpt">次のレベルまで あと ${Math.ceil(b-st.xp)}pt（おやつ1個で10〜25pt、100m歩くごとに1pt）</div></div>
+ <div class="tiles"><div class="tile"><span>累計きょり</span><b>${(st.m/1000).toFixed(1)}<small>km</small></b></div><div class="tile"><span>おやつ</span><b>${st.tc}<small>個</small></b></div><div class="tile"><span>おさんぽ</span><b>${ws.length}<small>回</small></b></div></div>
+ <h3>おやつ図鑑</h3><div class="wzk">${WTR.map(t=>{const c=st.tr[t.k]||0;return `<div class="${c?'':'none'}">${wSvg(t,38)}<span>${c?t.n:'？？？'}</span><b>${c}</b></div>`}).join('')}</div>
+ <h3>おさんぽの記録</h3>${ws.length?[...by.keys()].map(k=>`<h3 class="dmo">${k}</h3>${by.get(k).map(wrow).join('')}`).join(''):'<div class="card note emp">まだ記録がありません。下のボタンからおさんぽに出かけよう！</div>'}
+ <h3>設定</h3><div class="card"><div class="wset"><label for="wwt">飼い主さんの体重</label><input type="number" id="wwt" inputmode="decimal" min="20" max="200" step="0.5" value="${esc(O.weight||55)}"><span>kg（消費カロリーの計算用・家族共通）</span></div>
+ <div class="wset"><label><input type="checkbox" id="wdbg"${wDbg()?' checked':''}> デバッグ用ボタンを表示する</label></div>
+ <p class="note" style="margin-bottom:0">GPSを使います。はじめて使うときは位置情報を「許可」にしてください。歩いている間は画面をつけたままにしておくと、記録が止まりにくくなります。</p></div>
+ <button type="button" class="btn wstart" data-act="wstart">おさんぽに行く</button>`},
 diary(){const td=today(),past=myDiary().filter(x=>x.date&&x.date.slice(5)===td.slice(5)&&x.date<td);
  return `<h2>日記</h2><p class="note" style="margin-top:-6px">毎日のちょっとしたことを、気軽に残しておけます。</p>
  ${past.length?`<div class="memo"><span>${td.slice(0,4)-past[0].date.slice(0,4)}年前の今日</span>${drow(past[0])}</div>`:''}
@@ -742,8 +931,8 @@ function renderAlerts(){const a=alertsList(),el=$('#alerts');if(!a.length){el.in
   return `<li class="${x.bd?'cel':x.n<0?'over':x.n<=7?'near':''}"><span class="cd">${lab}</span><a href="#${x.h}" data-act="goto" data-dog="${esc(x.dog)}" data-h="${x.h}"><span class="at">${multi?`<em>${esc(x.nm)}</em>`:''}${esc(x.t)}</span>${x.d?`<small>${esc(fmt(x.d))}</small>`:''}</a></li>`}).join('')}</ul></div>`}
 const MENU=[['てちょう',[['cover','表紙'],['profile','自己紹介'],['growth','成長記録'],['diary','日記'],['owner','保護者']]],
  ['健康・おせわ',[['care','病院・トリミング'],['food','ごはん'],['meds','お薬'],['docs','証明書・診察券'],['insurance','ペット保険']]],
- ['記録',[['weight','体重の記録'],['sizes','体のサイズ'],['visits','通院の記録'],['trims','トリミングの記録']]]];
-const ICON={diary:'<path d="M6 3h10l3 3v15H6z"/><path d="M9.5 9h6M9.5 13h6M9.5 17h3"/>',cover:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+ ['記録',[['walk','おさんぽ'],['weight','体重の記録'],['sizes','体のサイズ'],['visits','通院の記録'],['trims','トリミングの記録']]]];
+const ICON={walk:'<circle cx="6.5" cy="9.5" r="2"/><circle cx="10.5" cy="5.5" r="2"/><circle cx="15.5" cy="6" r="2"/><circle cx="18.5" cy="10.5" r="2"/><path d="M8 16c.8-2.6 2.6-4 4.4-4s3.6 1.4 4 3.8c.3 2-1.3 3.4-3.2 2.8-.9-.3-1.6-.3-2.5.1-2 .9-3.4-.7-2.7-2.7z"/>',diary:'<path d="M6 3h10l3 3v15H6z"/><path d="M9.5 9h6M9.5 13h6M9.5 17h3"/>',cover:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
  profile:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.4"/><path d="M5.8 16.2a3.6 3.6 0 0 1 6.4 0M14 10h4M14 13.5h3"/>',
  growth:'<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>',
  owner:'<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
@@ -765,7 +954,7 @@ function applyColor(){const c=col(),st=document.documentElement.style,th=theme(S
  st.setProperty('--font',`"${S.cover.font||'Noto Sans JP'}"`);st.setProperty('--bgpat',th?bgTile(th.mot,.17):'none');st.setProperty('--hpat',th?bgTile(th.mot,.45):'none');
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=c.c;
  $('#appname').textContent=S.profile.name?`${S.profile.name}の愛犬手帳`:'愛犬手帳';document.title=$('#appname').textContent;renderDogs()}
-const TABS=['cover','profile','growth','diary','owner','care','food','meds','docs','insurance','weight','sizes','visits','trims'];
+const TABS=['cover','profile','growth','diary','walk','owner','care','food','meds','docs','insurance','weight','sizes','visits','trims'];
 function cur(){const h=location.hash.slice(1);return TABS.includes(h)?h:'cover'}
 function renderAll(){applyColor();renderAlerts();const t=cur();
  TABS.forEach(k=>{const s=$('#p-'+k);s.hidden=k!==t;if(k===t){s.innerHTML=R[k]();const h=s.querySelector('h2');if(h)h.insertAdjacentHTML('beforeend',`<img class="h2dog" src="${DOGIMG[TABS.indexOf(k)%DOGIMG.length]}" alt="" width="360" height="330">`)}});
@@ -808,7 +997,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='newdog'){const n=DEF(uid());D[n.id]=n;useDog(n.id);sched();location.hash==='#cover'||!location.hash?renderAll():(location.hash='cover');const i=document.querySelector('[data-p="profile.name"]');if(i)i.focus()}
  else if(a==='font'){S.cover.font=b.dataset.k;sched();renderAll()}
  else if(a==='illust'){S.cover.illust=b.dataset.k;sched();renderAll()}
- else if(a==='deldog'){const g=D[curId];Object.values(DIARY).filter(x=>x.dog===curId).forEach(x=>{(x.photos||[]).forEach(delPhoto);delete DIARY[x.id];dDirty.delete(x.id);dDel.add(x.id)});[g.cover.photo,...g.ins.photos,...['places','docs','growth','trims'].flatMap(k=>g[k].flatMap(x=>x.photos||[]))].forEach(delPhoto);
+ else if(a==='deldog'){const g=D[curId];Object.values(WALKS).filter(w=>(w.dogs||[]).includes(curId)).forEach(w=>{w.dogs=w.dogs.filter(x=>x!==curId);if(!w.dogs.length){delete WALKS[w.id];wDirty.delete(w.id);wDel.add(w.id)}else wDirty.add(w.id)});Object.values(DIARY).filter(x=>x.dog===curId).forEach(x=>{(x.photos||[]).forEach(delPhoto);delete DIARY[x.id];dDirty.delete(x.id);dDel.add(x.id)});[g.cover.photo,...g.ins.photos,...['places','docs','growth','trims'].flatMap(k=>g[k].flatMap(x=>x.photos||[]))].forEach(delPhoto);
   delete D[curId];dirtyIds.delete(curId);delIds.add(curId);useDog(null);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,300);location.hash='cover';renderAll()}
  else if(a==='color'){S.cover.color=b.dataset.k;sched();renderAll()}
  else if(a==='coverphoto')choose(p=>{delPhoto(S.cover.photo);S.cover.photo=p},true);
@@ -817,6 +1006,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='done'){EDIT.delete(b.dataset.key);renderAll()}
  else if(a==='docf'){DOCF=b.dataset.k;renderAll()}
  else if(a==='grf'){GRF=b.dataset.k;renderAll()}
+ else if(a==='wstart'){wPick()}
+ else if(a==='wstop'){stopWalk()}
+ else if(a==='wcenter'){wFollow=true;if(wLast)WMAP.setView(wLast,Math.max(WMAP.getZoom(),16))}
+ else if(a==='wnear'){waudio();const p=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng]);if(!p)return;let best=null,bd=1e9;wTreats.forEach(x=>{if(!x.got){const d=wdist(p,x.p);if(d<bd){bd=d;best=x}}});if(best)wCollect(best)}
+ else if(a==='wsim'){if(wSim){wStopSim();return}wSimPos=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng])||[34.4893,135.5968];b.textContent='テスト歩行 ON';wSim=setInterval(()=>{const t=wTreats.find(x=>!x.got),deg=t?wbear(wSimPos,t.p):Math.random()*360;wSimPos=woff(wSimPos,8,deg+(Math.random()*20-10));wPos(wSimPos,null)},800)}
+ else if(a==='wdiary'){const w=WALKS[b.dataset.id];if(w){SHEET=null;walkToDiary(w)}}
+ else if(a==='wdel'){const w=WALKS[b.dataset.id];if(w){delete WALKS[w.id];wDirty.delete(w.id);wDel.add(w.id);status('保存中…');clearTimeout(tmr);tmr=setTimeout(flush,300)}SHEET=null;renderAll()}
  else if(a==='add'&&b.dataset.k==='diary'){const it={id:uid(),dog:curId,date:b.dataset.date||today(),time:nowTime(),title:'',body:'',tags:[],photos:[],created:Date.now()};DIARY[it.id]=it;const key='diary:'+it.id;EDIT.add(key);SHEET={k:'diary',id:it.id};schedDiary(it.id);renderAll();const f=document.querySelector('#shc [data-d=title]');if(f)f.focus({preventScroll:true})}
  else if(a==='dview'){DVIEW=b.dataset.v;renderAll()}
  else if(a==='dmon'){const [y,m]=DMONTH.split('-').map(Number),t=new Date(y,m-1+(+b.dataset.n),1);DMONTH=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}`;renderAll()}
@@ -846,6 +1042,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='open'){SHEET={k:b.dataset.k,id:b.dataset.id};renderSheet()}
  else if(a==='shclose'){SHEET=null;renderAll()}});
 $('#menu').addEventListener('click',e=>{if(e.target.id==='menu')menuShow(false)});
+$('#wmodal').addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){$('#wmodal').hidden=true;$('#wmbox').onclick=null;const f=WMODAL_CB;WMODAL_CB=null;f&&f(c.dataset.then)}});
+document.addEventListener('change',e=>{if(e.target.id==='wwt'){const v=parseFloat(e.target.value);if(v>=20&&v<=200){O.weight=v;sched(true)}}if(e.target.id==='wdbg'){try{localStorage.setItem('walk-dbg',e.target.checked?'1':'0')}catch(x){}}});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){SHEET=null;renderAll()}});
 $('#lb').addEventListener('click',e=>{if(e.target.classList.contains('lbimg')){LB=null;lbShow()}});
 {let x0=null;const z=$('#lb');z.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});z.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)lbMove(dx<0?1:-1)})}
@@ -854,7 +1052,7 @@ document.addEventListener('keydown',e=>{if(!$('#menu').hidden&&e.key==='Escape')
 /* ---------- 起動 ---------- */
 let lastCur=null;try{lastCur=localStorage.getItem('dogbook-cur')}catch(e){}
 const editing=()=>document.activeElement&&document.activeElement.matches('input,textarea,select');
-function start(){unsubs.forEach(u=>u());unsubs=[];D={};O={};DIARY={};loaded=false;db=true;status('読み込み中…');
+function start(){unsubs.forEach(u=>u());unsubs=[];D={};O={};DIARY={};WALKS={};loaded=false;db=true;status('読み込み中…');
  const tm=setTimeout(()=>{if(!loaded)status('データにつながりません',true)},10000);
  unsubs.push(onSnapshot(collection(fs,'dogs'),q=>{if(!q.metadata.fromCache)clearTimeout(tm);
   const first=!loaded;loaded=true;
@@ -863,6 +1061,7 @@ function start(){unsubs.forEach(u=>u());unsubs=[];D={};O={};DIARY={};loaded=fals
   dirtyIds.forEach(id=>{if(D[id]&&!next[id])next[id]=D[id]});
   D=next;useDog(first?lastCur:curId);renderAll();if(first)status(q.metadata.fromCache?'オフラインで表示中':'保存しました')
  },err=>{clearTimeout(tm);denied(err)}));
+ unsubs.push(onSnapshot(collection(fs,'walks'),q=>{const next={};q.docs.forEach(x=>{if(wDel.has(x.id))return;next[x.id]=(wDirty.has(x.id)||(CW&&CW.id===x.id))&&WALKS[x.id]?WALKS[x.id]:{...x.data(),id:x.id}});Object.keys(WALKS).forEach(id=>{if((wDirty.has(id)||(CW&&CW.id===id))&&!next[id])next[id]=WALKS[id]});WALKS=next;if(!editing()&&S&&!CW&&(cur()==='walk'||(SHEET&&SHEET.k==='walk')))renderAll()},err=>{if(err&&err.code==='permission-denied')status('おさんぽの保存先が未設定です（ルールの更新が必要）',true)}));
  unsubs.push(onSnapshot(collection(fs,'diary'),q=>{const next={};q.docs.forEach(x=>{if(dDel.has(x.id))return;next[x.id]=dDirty.has(x.id)&&DIARY[x.id]?DIARY[x.id]:{...x.data(),id:x.id}});dDirty.forEach(id=>{if(DIARY[id]&&!next[id])next[id]=DIARY[id]});DIARY=next;if(!editing()&&S&&(cur()==='diary'||(SHEET&&SHEET.k==='diary')))renderAll()},err=>{if(err&&err.code==='permission-denied')status('日記の保存先が未設定です（ルールの更新が必要）',true)}));
  unsubs.push(onSnapshot(doc(fs,'shared','owner'),s=>{if(s.exists()&&!ownerDirty&&!editing()){O={...s.data()};if(cur()==='owner')renderAll()}},()=>{}))}
 function denied(err){if(err&&err.code==='permission-denied'){$('#loginerr').textContent='このGoogleアカウントは家族として登録されていません。管理者に追加してもらってね。';$('#login').hidden=false;signOut(auth)}else status('読み込みできませんでした',true)}
