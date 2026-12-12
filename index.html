@@ -209,6 +209,50 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 .wpick button[aria-pressed=true]{border-color:var(--cd);background:color-mix(in srgb,var(--c) 22%,var(--card))}
 #wsmap{height:240px;border-radius:14px;overflow:hidden;margin-bottom:12px;z-index:1}
 @media(prefers-reduced-motion:reduce){.wtreat,.wme,.wmbox,.wconf i{animation:none}}
+/* レベル表示・ごほうび */
+.whero{overflow:visible}
+.wt-dots{background-image:radial-gradient(circle,rgba(255,255,255,.28) 3.5px,transparent 4.5px);background-size:22px 22px}
+.wt-stripe{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 12px,transparent 12px 24px)}
+.wt-paws{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 64 64'%3E%3Cg fill='white' fill-opacity='.22'%3E%3Cellipse cx='32' cy='42' rx='11' ry='9'/%3E%3Ccircle cx='17' cy='29' r='5'/%3E%3Ccircle cx='25' cy='19' r='5'/%3E%3Ccircle cx='39' cy='19' r='5'/%3E%3Ccircle cx='47' cy='29' r='5'/%3E%3C/g%3E%3C/svg%3E")}
+.wt-stars{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='white' fill-opacity='.35'%3E%3Cpath d='M12 4l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 16.2 7 19l1.2-5.6L4 9.6l5.6-.6z'/%3E%3Ccircle cx='44' cy='40' r='2.5'/%3E%3Ccircle cx='30' cy='52' r='1.6'/%3E%3Cpath d='M46 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L46 14.2l-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z'/%3E%3C/g%3E%3C/svg%3E")}
+.wt-rainbow{background:linear-gradient(120deg,#ff9fb5,#ffd39a,#fff2a1,#a8e6b4,#9fd3ff,#c8b4ff);color:#4a3423}
+.wtitle{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);color:#5a3a1e;font-size:13px;font-weight:900;padding:3px 12px 3px 6px;border-radius:99px;margin:6px 0 10px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.wtitle svg{width:18px;height:18px}
+.wlvrow{display:flex;align-items:center;gap:14px}
+.wmedal{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.wmedal svg{position:absolute;inset:0;width:100%;height:100%;animation:wspin 18s linear infinite}
+.wmedal div{position:relative;width:58px;height:58px;border-radius:50%;background:#fff;color:#B85A0E;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.wmedal small{font-size:11px;font-weight:900;letter-spacing:.06em;color:#C8873A}
+.wmedal b{font-size:28px;font-weight:900}
+@keyframes wspin{to{transform:rotate(360deg)}}
+.wpts{display:flex;flex-direction:column;line-height:1.1}
+.wpts b{font-size:30px;font-weight:900}.wpts b small{font-size:14px;margin-left:2px}
+.wpts span{font-size:12px;font-weight:700;opacity:.9}
+.wbar{position:relative;height:20px;margin:16px 16px 6px 0;background:rgba(255,255,255,.35);border-radius:99px;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
+.wbar i{position:relative;display:block;height:100%;min-width:20px;width:var(--w);border-radius:99px;background:repeating-linear-gradient(-45deg,#fff 0 9px,#FFF0C2 9px 18px);background-size:25.5px 25.5px;box-shadow:0 0 10px rgba(255,255,255,.7);animation:wfill 1.3s cubic-bezier(.2,.9,.3,1.15) both,wstripe .9s linear infinite}
+.wbar .wpaw{position:absolute;right:-16px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2);animation:wpawb 1s ease-in-out infinite}
+.wbar .wpaw svg{width:20px;height:20px}
+@keyframes wfill{from{width:20px}}
+@keyframes wstripe{to{background-position:25.5px 0}}
+@keyframes wpawb{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4px) rotate(8deg)}}
+.wxpt{font-size:12.5px;font-weight:700}
+.wnext{display:flex;align-items:center;gap:8px;margin-top:10px;background:rgba(255,255,255,.9);color:#5a3a1e;border-radius:14px;padding:6px 10px;font-size:12.5px;font-weight:700}
+.wnext .wri{width:34px;height:34px}
+.wrw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,96px),1fr));gap:8px}
+.wrw>*{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px 8px;text-align:center;font:inherit;color:var(--ink);position:relative}
+.wrw button{cursor:pointer}
+.wrw .on{border-color:var(--cd);box-shadow:0 0 0 2px var(--cd)}
+.wrw b{display:block;font-size:11px;line-height:1.35;margin-top:4px;min-height:2.7em}
+.wrw small{display:block;font-size:10px;color:var(--sub)}
+.wrw .lock .wri{filter:grayscale(1);opacity:.25}
+.wrw .lock b{color:var(--sub)}
+.wri{width:46px;height:46px;margin:0 auto;display:block;border-radius:50%}
+.wri.sw{border:2px solid rgba(0,0,0,.08)}
+.wrw .eq{position:absolute;top:6px;right:6px;font-size:9px;font-weight:900;background:var(--cd);color:#fff;border-radius:99px;padding:1px 6px}
+.wgift{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 12px;margin:0 0 10px;text-align:left}
+.wgift .wri{flex:none}
+.wgift b{display:block;font-size:15px}.wgift small{font-size:12px;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){.wbar i,.wbar .wpaw,.wmedal svg{animation:none}}
 /* メニュー */
 .mbtn{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--on) 20%,transparent);color:var(--on);border:0;border-radius:99px;padding:4px 12px 4px 9px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -721,6 +765,24 @@ const dogAvPid=id=>{const g=D[id];return g&&g.cover.photo?pidAttr(g.cover.photo)
 const wDbg=()=>{try{return localStorage.getItem('walk-dbg')!=='0'}catch(e){return true}};
 function wrow(w){const d=new Date(w.start||0),others=(w.dogs||[]).filter(x=>x!==curId).map(x=>D[x]&&D[x].profile.name).filter(Boolean),wd=WD[d.getDay()];
  return `<button type="button" class="dr" data-act="open" data-k="walk" data-id="${esc(w.id)}"><span class="dd${wd==='日'?' sun':wd==='土'?' sat':''}"><em>${wd}</em><b>${d.getDate()}</b><small>${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</small></span><span class="dx"><b>${((w.m||0)/1000).toFixed(2)} km・${wDur(w.sec||0)}</b><span>おやつ ${w.got||0}個${others.length?'・'+esc(others.join('・'))+'もいっしょ':''}${w.status==='walking'?'・記録の途中':''}</span></span></button>`}
+const WTITLES=[[1,'こいぬ'],[2,'おさんぽ見習い'],[4,'おさんぽ好き'],[6,'おさんぽ名人'],[9,'町内のアイドル'],[12,'おさんぽマスター'],[15,'伝説のわんこ']];
+const wTitle=lv=>WTITLES.filter(([l])=>lv>=l).pop()[1];
+const PAWSVG=c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="${c}"><ellipse cx="32" cy="42" rx="12" ry="10"/><circle cx="16" cy="28" r="6"/><circle cx="25" cy="17" r="6"/><circle cx="39" cy="17" r="6"/><circle cx="48" cy="28" r="6"/></g></svg>`;
+const BADGE=(bg,inner)=>`<svg class="wri" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${bg}"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/>${inner}</svg>`;
+const SWATCH=cls=>`<span class="wri sw ${cls}" style="padding:0;margin:0 auto;box-shadow:none;background-color:var(--c)"></span>`;
+const WREWARDS=[
+ {lv:2,k:'b-paw',t:'badge',n:'はじめの一歩バッジ',ic:()=>BADGE('#F08A24','<g fill="#fff"><ellipse cx="24" cy="28" rx="7" ry="6"/><circle cx="15" cy="21" r="3.4"/><circle cx="20" cy="15" r="3.4"/><circle cx="28" cy="15" r="3.4"/><circle cx="33" cy="21" r="3.4"/></g>')},
+ {lv:3,k:'dots',t:'theme',n:'水玉のカード',ic:()=>SWATCH('wt-dots')},
+ {lv:4,k:'b-bone',t:'badge',n:'ほねバッジ',ic:()=>BADGE('#3D8BD4','<path d="M15 19a4 4 0 1 1 5-5l13 13a4 4 0 1 1 5 5 4 4 0 1 1-5 5L20 24a4 4 0 1 1-5-5z" fill="#fff"/>')},
+ {lv:5,k:'paws',t:'theme',n:'肉球もようのカード',ic:()=>SWATCH('wt-paws')},
+ {lv:6,k:'b-flower',t:'badge',n:'お花バッジ',ic:()=>BADGE('#E85A8A','<g fill="#fff"><circle cx="24" cy="16" r="5"/><circle cx="31.6" cy="21.5" r="5"/><circle cx="28.7" cy="30.5" r="5"/><circle cx="19.3" cy="30.5" r="5"/><circle cx="16.4" cy="21.5" r="5"/></g><circle cx="24" cy="24" r="4" fill="#FFD54A"/>')},
+ {lv:7,k:'stripe',t:'theme',n:'ストライプのカード',ic:()=>SWATCH('wt-stripe')},
+ {lv:8,k:'b-crown',t:'badge',n:'王冠バッジ',ic:()=>BADGE('#8E5BC8','<path d="M13 31l-2-14 8 6 5-9 5 9 8-6-2 14z" fill="#FFD54A" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><rect x="13" y="31" width="22" height="4" rx="1" fill="#fff"/>')},
+ {lv:9,k:'stars',t:'theme',n:'星空のカード',ic:()=>SWATCH('wt-stars')},
+ {lv:10,k:'b-trophy',t:'badge',n:'トロフィーバッジ',ic:()=>BADGE('#2E9B5E','<path d="M17 13h14v6a7 7 0 0 1-14 0z" fill="#FFD54A"/><path d="M17 15h-4a4 4 0 0 0 4 5M31 15h4a4 4 0 0 1-4 5" fill="none" stroke="#FFD54A" stroke-width="2"/><rect x="22" y="26" width="4" height="5" fill="#FFD54A"/><rect x="17" y="31" width="14" height="4" rx="1" fill="#fff"/>')},
+ {lv:12,k:'rainbow',t:'theme',n:'にじいろのカード',ic:()=>`<span class="wri sw" style="background:linear-gradient(120deg,#ff9fb5,#ffd39a,#fff2a1,#a8e6b4,#9fd3ff,#c8b4ff)"></span>`},
+ {lv:15,k:'b-gold',t:'badge',n:'ゴールドメダル',ic:()=>BADGE('#D4A017','<circle cx="24" cy="24" r="10" fill="#FFE27A" stroke="#fff" stroke-width="2"/><path d="M24 17.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#D4A017"/>')}];
+const nextReward=lv=>WREWARDS.find(r=>r.lv>lv);
 function walkCard(w){const d=new Date(w.start||0),tr=Object.entries(w.treats||{});
  return `<article class="gr"><div class="in"><div id="wsmap"${(w.route||[]).length>3?'':' hidden'}></div><p class="dmeta">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}） ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</p>
  <h3>${((w.m||0)/1000).toFixed(2)} km のおさんぽ</h3>
@@ -789,8 +851,8 @@ function wCollect(x){if(x.got||!CW)return;x.got=true;x.mk.remove();x.rg&&x.rg.re
  const names=CW.dogs.map(id=>D[id]&&D[id].profile.name).filter(Boolean).join('と'),all=wTreats.every(y=>y.got),here=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng]);
  wshow(`${wconf()}<div class="wbig">${wSvg(x.t,110)}</div><h3>おやつゲット！</h3><p>${esc(names||'わんこ')}は「${x.t.n}」を見つけた！<br><b>+${x.t.pt}pt</b></p><button type="button" class="btn" data-close>やったね</button>`,()=>{if(all&&here){wSpawn(here);wCheck(here);$('#wnName').textContent='新しいおやつが登場！'}wLvCheck()})}
 function wLvCheck(){const ups=CW?CW.dogs.filter(id=>LVX(dogStats(id).xp)>wLv0[id]):[];if(!ups.length)return;
- ups.forEach(id=>wLv0[id]=LVX(dogStats(id).xp));fanfare(true);
- wshow(`${wconf()}<img class="wdog" src="${esc(dogAv(ups[0]))}"${dogAvPid(ups[0])} alt="" style="border-radius:50%;width:110px;height:110px;object-fit:cover;margin-top:-70px;border:4px solid #fff"><h3>レベルアップ！</h3><p>${ups.map(id=>`${esc(D[id].profile.name||'')} は <b>Lv.${wLv0[id]}</b>`).join('<br>')} になった！</p><button type="button" class="btn" data-close>すごい！</button>`);hydrate()}
+ const gifts=[];ups.forEach(id=>{const o=wLv0[id],n=LVX(dogStats(id).xp);WREWARDS.filter(r=>r.lv>o&&r.lv<=n).forEach(r=>{if(!gifts.includes(r))gifts.push(r)});wLv0[id]=n});fanfare(true);
+ wshow(`${wconf()}<img class="wdog" src="${esc(dogAv(ups[0]))}"${dogAvPid(ups[0])} alt="" style="border-radius:50%;width:110px;height:110px;object-fit:cover;margin-top:-70px;border:4px solid #fff"><h3>レベルアップ！</h3><p>${ups.map(id=>`${esc(D[id].profile.name||'')} は <b>Lv.${wLv0[id]}</b>`).join('<br>')} になった！</p>${gifts.length?`<p style="margin:-6px 0 8px;font-weight:900;color:var(--ink)">ごほうびをもらったよ！</p>${gifts.map(r=>`<div class="wgift">${r.ic()}<span><b>${r.n}</b><small>${r.t==='theme'?'おさんぽページで、レベルカードをきせかえできるよ':'ごほうびBOXに入れたよ'}</small></span></div>`).join('')}`:''}<p style="margin:0 0 10px;font-size:13px">称号：${esc(wTitle(Math.max(...ups.map(id=>wLv0[id]))))}</p><button type="button" class="btn" data-close>すごい！</button>`);hydrate()}
 function wTick(){if(!CW)return;CW.sec=(Date.now()-CW.start)/1000;if(!wSim&&wFix&&Date.now()-wFix>20000)$('#wgps').textContent='GPSが止まっています。画面をつけたままにしてね';const s=CW.sec;$('#wTime').textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;if(Math.floor(s)%30===0)schedWalk(CW.id)}
 function wStopSim(){if(wSim){clearInterval(wSim);wSim=null;$('#wsimB').textContent='テスト歩行 OFF'}}
 function stopWalk(){if(!CW)return;if(wWatch!==null)navigator.geolocation.clearWatch(wWatch);wWatch=null;clearInterval(wTimer);wStopSim();try{wLock&&wLock.release()}catch(e){}
@@ -882,9 +944,17 @@ sizes(){const ord=sorted('sizes'),M=[['背丈','height'],['首回り','neck'],['
 walk(){const st=dogStats(curId),lv=LVX(st.xp),a=XPF(lv),b=XPF(lv+1),nm=S.profile.name||'この子',ws=st.ws.filter(w=>w.id!==(CW&&CW.id));
  const by=new Map();ws.forEach(w=>{const d=new Date(w.start||0),k=`${d.getFullYear()}年${d.getMonth()+1}月`;if(!by.has(k))by.set(k,[]);by.get(k).push(w)});
  return `<h2>おさんぽ</h2>
- <div class="whero"><img src="${myDog()}" alt="" width="360" height="330"><span class="wh1">${esc(nm)}のおさんぽレベル</span><div class="wlv"><b>Lv.${lv}</b><small>${Math.round(st.xp)}pt</small></div><div class="wxp"><i style="width:${Math.min(100,(st.xp-a)/(b-a)*100)}%"></i></div><div class="wxpt">次のレベルまで あと ${Math.ceil(b-st.xp)}pt（おやつ1個で10〜25pt、100m歩くごとに1pt）</div></div>
+ <div class="whero${(S.cover.walkTheme&&WREWARDS.some(r=>r.k===S.cover.walkTheme&&r.lv<=lv))?' wt-'+S.cover.walkTheme:''}"><img src="${myDog()}" alt="" width="360" height="330"><span class="wh1">${esc(nm)}のおさんぽレベル</span>
+ <span class="wtitle">${PAWSVG('#F08A24')}${esc(wTitle(lv))}</span>
+ <div class="wlvrow"><div class="wmedal"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="#FFD54A">${Array.from({length:12},(_,i)=>`<circle cx="${(40+33*Math.cos(i*Math.PI/6)).toFixed(1)}" cy="${(40+33*Math.sin(i*Math.PI/6)).toFixed(1)}" r="8"/>`).join('')}</g><circle cx="40" cy="40" r="33" fill="#FFD54A"/></svg><div><small>Lv</small><b>${lv}</b></div></div>
+ <div class="wpts"><span>いまのポイント</span><b>${Math.round(st.xp)}<small>pt</small></b></div></div>
+ <div class="wbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(100,(st.xp-a)/(b-a)*100))}" aria-label="次のレベルまで"><i style="--w:${Math.max(4,Math.min(100,(st.xp-a)/(b-a)*100)).toFixed(1)}%"><span class="wpaw">${PAWSVG('#F08A24')}</span></i></div>
+ <div class="wxpt">あと <b style="font-size:15px">${Math.ceil(b-st.xp)}pt</b> で Lv.${lv+1}！（おやつ1個で10〜25pt・100mごとに1pt）</div>
+ ${nextReward(lv)?`<div class="wnext">${nextReward(lv).ic()}<span>Lv.${nextReward(lv).lv}のごほうび：<b>${nextReward(lv).n}</b></span></div>`:''}</div>
  <div class="tiles"><div class="tile"><span>累計きょり</span><b>${(st.m/1000).toFixed(1)}<small>km</small></b></div><div class="tile"><span>おやつ</span><b>${st.tc}<small>個</small></b></div><div class="tile"><span>おさんぽ</span><b>${ws.length}<small>回</small></b></div></div>
  <h3>おやつ図鑑</h3><div class="wzk">${WTR.map(t=>{const c=st.tr[t.k]||0;return `<div class="${c?'':'none'}">${wSvg(t,38)}<span>${c?t.n:'？？？'}</span><b>${c}</b></div>`}).join('')}</div>
+ <h3>ごほうびBOX <small class="note">${WREWARDS.filter(r=>r.lv<=lv).length} / ${WREWARDS.length}</small></h3>
+ <div class="wrw">${WREWARDS.map(r=>{const got=r.lv<=lv,on=r.t==='theme'&&S.cover.walkTheme===r.k;return got&&r.t==='theme'?`<button type="button" class="${on?'on':''}" data-act="wtheme" data-k="${r.k}" aria-pressed="${on}">${on?'<span class="eq">きせかえ中</span>':''}${r.ic()}<b>${r.n}</b><small>タップできせかえ</small></button>`:`<div class="${got?'':'lock'}">${r.ic()}<b>${got?r.n:'？？？'}</b><small>${got?'Lv.'+r.lv+'でゲット':'Lv.'+r.lv+'で解放'}</small></div>`}).join('')}</div>
  <h3>おさんぽの記録</h3>${ws.length?[...by.keys()].map(k=>`<h3 class="dmo">${k}</h3>${by.get(k).map(wrow).join('')}`).join(''):'<div class="card note emp">まだ記録がありません。下のボタンからおさんぽに出かけよう！</div>'}
  <h3>設定</h3><div class="card"><div class="wset"><label for="wwt">飼い主さんの体重</label><input type="number" id="wwt" inputmode="decimal" min="20" max="200" step="0.5" value="${esc(O.weight||55)}"><span>kg（消費カロリーの計算用・家族共通）</span></div>
  <div class="wset"><label><input type="checkbox" id="wdbg"${wDbg()?' checked':''}> デバッグ用ボタンを表示する</label></div>
@@ -1008,6 +1078,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='docf'){DOCF=b.dataset.k;renderAll()}
  else if(a==='grf'){GRF=b.dataset.k;renderAll()}
  else if(a==='wstart'){wPick()}
+ else if(a==='wtheme'){S.cover.walkTheme=S.cover.walkTheme===b.dataset.k?'':b.dataset.k;sched();renderAll()}
  else if(a==='wstop'){stopWalk()}
  else if(a==='wrespawn'){const p=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng]);if(p){wSpawn(p);wCheck(p);$('#wnName').textContent='おやつを置き直したよ'}}
  else if(a==='wcenter'){wFollow=true;if(wLast)WMAP.setView(wLast,Math.max(WMAP.getZoom(),16))}
