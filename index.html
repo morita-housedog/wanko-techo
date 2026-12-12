@@ -183,9 +183,9 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 .warrow svg{width:28px;height:28px;transition:transform .4s}
 .wnear b{font-size:17px;display:block}.wnear small{color:var(--sub);font-size:13px}
 .wleft{display:flex;gap:4px;margin-left:auto}.wleft i{width:12px;height:12px;border-radius:50%;background:var(--cd)}.wleft i.got{background:var(--line)}
-.wacts{display:flex;gap:8px;margin-top:12px}.wacts .btn{flex:1;min-height:50px}
+.wacts{display:flex;gap:6px;margin-top:12px}.wacts .btn{flex:1;min-height:50px;padding:6px 8px;font-size:14px}
 .wdbg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.wdbg span{font-size:11px;color:var(--sub);width:100%}.wdbg .btn{min-height:40px;font-size:14px}
-.wtreat{filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));animation:wbob 1.6s ease-in-out infinite}
+.wtreat{width:46px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));animation:wbob 1.6s ease-in-out infinite}
 @keyframes wbob{50%{transform:translateY(-5px)}}
 .wme{width:22px;height:22px;border-radius:50%;background:#3D8BD4;border:4px solid #fff;animation:wpulse 1.8s infinite}
 @keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(61,139,212,.6)}70%{box-shadow:0 0 0 16px rgba(61,139,212,0)}100%{box-shadow:0 0 0 0 rgba(61,139,212,0)}}
@@ -415,7 +415,7 @@ th{font-size:13px;color:var(--sub)}
   <div class="wpanel">
     <div class="wwho" id="wwho"></div>
     <div class="wnear"><div class="warrow"><svg id="warr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 16-6-4-6 4z" fill="var(--cd)"/></svg></div><div><b id="wnName">おやつをさがそう</b><small id="wnDist">現在地を取得中…</small></div><div class="wleft" id="wleft" aria-label="残りのおやつ"></div></div>
-    <div class="wacts"><button type="button" class="btn ghost" data-act="wcenter">現在地へ</button><button type="button" class="btn" data-act="wstop">散歩終了</button></div>
+    <div class="wacts"><button type="button" class="btn ghost" data-act="wcenter">現在地へ</button><button type="button" class="btn ghost" data-act="wrespawn">おやつを置き直す</button><button type="button" class="btn" data-act="wstop">散歩終了</button></div>
     <div class="wdbg" id="wdbgP" hidden><span>デバッグ用</span><button type="button" class="btn ghost" data-act="wnear">近づいたことにする</button><button type="button" class="btn ghost" data-act="wsim" id="wsimB">テスト歩行 OFF</button></div>
   </div>
 </div>
@@ -746,9 +746,9 @@ function fanfare(big){const ac=waudio();if(!ac)return;const t=ac.currentTime+.05
  const seq=big?[[523.25,0,.15],[659.25,.15,.15],[783.99,.3,.15],[1046.5,.45,.5],[783.99,.75,.12],[1046.5,.87,.7]]:[[783.99,0,.12],[987.77,.12,.12],[1174.66,.24,.12],[1567.98,.36,.45]];
  seq.forEach(([f,s,d])=>{wtone(f,t+s,d,'square',.07);wtone(f,t+s,d,'triangle',.16)});const end=big?.87:.36;[523.25,659.25,783.99].forEach(f=>wtone(f*(big?2:1),t+end,.8,'sine',.08))}
 /* 散歩 */
-let CW=null,WMAP=null,wMe=null,wLine=null,wRing=null,wTreats=[],wLast=null,wWatch=null,wTimer=null,wSim=null,wSimPos=null,wFollow=true,wLock=null,wLv0={};
+let wAcc=30,wFix=0,CW=null,WMAP=null,wMe=null,wLine=null,wRing=null,wTreats=[],wLast=null,wWatch=null,wTimer=null,wSim=null,wSimPos=null,wFollow=true,wLock=null,wLv0={};
 const wIconMe=()=>window.L.divIcon({className:'',html:'<div class="wme"></div>',iconSize:[22,22],iconAnchor:[11,11]});
-const wIconT=t=>window.L.divIcon({className:'wtreat',html:wSvg(t,46),iconSize:[46,46],iconAnchor:[23,23]});
+const wIconT=t=>window.L.divIcon({className:'',html:`<div class="wtreat">${wSvg(t,46)}</div>`,iconSize:[46,46],iconAnchor:[23,23]});
 let WMODAL_CB=null;
 function wshow(html,cb){$('#wmbox').innerHTML=html;$('#wmodal').hidden=false;WMODAL_CB=cb||null;const b=$('#wmbox [data-close]');b&&b.focus()}
 const wconf=()=>{const c=['#F08A24','#FFD54A','#3D8BD4','#E85A8A','#2E9B5E'];return `<div class="wconf" aria-hidden="true">${Array.from({length:24},(_,i)=>`<i style="left:${Math.random()*100}%;background:${c[i%5]};animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`).join('')}</div>`};
@@ -759,7 +759,7 @@ function wPick(){const sel=new Set([curId]);
   if(e.target.id==='wgo'){$('#wmodal').hidden=true;$('#wmbox').onclick=null;startWalk([...sel])}}}
 function startWalk(dogs){if(!window.L){status('地図を読み込めませんでした。通信を確認してください',true);return}
  waudio();CW={id:uid(),dogs,start:Date.now(),m:0,sec:0,got:0,treats:{},route:[],status:'walking'};WALKS[CW.id]=CW;wLv0={};dogs.forEach(id=>wLv0[id]=LVX(dogStats(id).xp));schedWalk(CW.id);
- $('#walk').hidden=false;document.body.style.overflow='hidden';$('#wdbgP').hidden=!wDbg();wLast=null;wFollow=true;wTreats=[];
+ $('#walk').hidden=false;document.body.style.overflow='hidden';$('#wdbgP').hidden=!wDbg();wLast=null;wFollow=true;wTreats=[];wFix=0;wAcc=30;
  $('#wwho').innerHTML=dogs.map(id=>`<span><img src="${esc(dogAv(id))}"${dogAvPid(id)} alt="">${esc(D[id]?D[id].profile.name||'':'')}</span>`).join('');hydrate();
  if(!WMAP){WMAP=window.L.map('wmapL',{zoomControl:false}).setView([35.681,139.767],16);window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(WMAP);WMAP.on('dragstart',()=>wFollow=false)}
  else WMAP.eachLayer(l=>{if(!(l instanceof window.L.TileLayer))WMAP.removeLayer(l)});
@@ -769,28 +769,29 @@ function startWalk(dogs){if(!window.L){status('地図を読み込めませんで
  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wLock=l).catch(()=>{})}catch(e){}
  if(!navigator.geolocation){$('#wgps').textContent='位置情報が使えません（テスト歩行で試せます）';return}
  wWatch=navigator.geolocation.watchPosition(p=>{if(!wSim)wPos([p.coords.latitude,p.coords.longitude],p.coords.accuracy)},e=>{$('#wgps').textContent=e.code===1?'位置情報が許可されていません。設定から許可してください':'GPSが取得できません'},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
-function wSpawn(c){wTreats.forEach(x=>x.mk&&x.mk.remove());wTreats=[];if(wRing)wRing.remove();
- for(let i=0;i<5;i++){const t=WTR[Math.floor(Math.random()*WTR.length)],p=woff(c,60+440*Math.sqrt(Math.random()),Math.random()*360);wTreats.push({t,p,got:false,mk:window.L.marker(p,{icon:wIconT(t),title:t.n}).addTo(WMAP)})}
- wRing=window.L.circle(c,{radius:500,color:'#F08A24',weight:1.5,dashArray:'6 6',fill:false,interactive:false}).addTo(WMAP);wLeft()}
+function wSpawn(c){wTreats.forEach(x=>{x.mk&&x.mk.remove();x.rg&&x.rg.remove()});wTreats=[];if(wRing)wRing.remove();
+ for(let i=0;i<5;i++){const t=WTR[Math.floor(Math.random()*WTR.length)],p=woff(c,50+250*Math.sqrt(Math.random()),Math.random()*360);wTreats.push({t,p,got:false,rg:window.L.circle(p,{radius:wPick_R(),color:'#F08A24',weight:1,fillColor:'#FFD54A',fillOpacity:.18,interactive:false}).addTo(WMAP),mk:window.L.marker(p,{icon:wIconT(t),title:t.n}).addTo(WMAP)})}
+ wRing=window.L.circle(c,{radius:300,color:'#F08A24',weight:1.5,dashArray:'6 6',fill:false,interactive:false}).addTo(WMAP);wLeft()}
+const wPick_R=()=>Math.min(60,Math.max(30,Math.round(wAcc||30)));
 const wLeft=()=>{$('#wleft').innerHTML=wTreats.map(x=>`<i class="${x.got?'got':''}"></i>`).join('')};
-function wPos(p,acc){if(!CW)return;const real=acc!=null;$('#wgps').textContent=real?`GPS精度 ±${Math.round(acc)}m`:'テスト歩行中';
+function wPos(p,acc){if(!CW)return;const real=acc!=null;wFix=Date.now();if(real)wAcc=acc;$('#wgps').textContent=real?`GPS精度 ±${Math.round(acc)}m`:'テスト歩行中';
  if(!wMe){wMe=window.L.marker(p,{icon:wIconMe(),interactive:false,zIndexOffset:1000}).addTo(WMAP);WMAP.setView(p,16);wSpawn(p)}else wMe.setLatLng(p);
  if(real&&acc>40&&wLast){wCheck(p);return}
  if(wLast){const d=wdist(wLast,p);if(d<3){wCheck(p);return}if(d>60&&real){wLast=p;wCheck(p);return}CW.m+=d}
  wLast=p;if(CW.route.length<3000)CW.route.push(+p[0].toFixed(6),+p[1].toFixed(6));wLine.addLatLng(p);if(wFollow)WMAP.panTo(p,{animate:true});
  $('#wDist').innerHTML=CW.m<1000?`${Math.round(CW.m)}<small>m</small>`:`${(CW.m/1000).toFixed(2)}<small>km</small>`;$('#wSteps').textContent=Math.round(CW.m/STRIDE).toLocaleString();$('#wKcal').innerHTML=`${Math.round(kcalW(CW.m))}<small>kcal</small>`;
  wCheck(p)}
-function wCheck(p){let best=null,bd=1e9;wTreats.forEach(x=>{if(x.got)return;const d=wdist(p,x.p);if(d<=25)wCollect(x);else if(d<bd){bd=d;best=x}});
+function wCheck(p){let best=null,bd=1e9;const pr=wPick_R();wTreats.forEach(x=>{if(x.got)return;const d=wdist(p,x.p);if(d<=pr)wCollect(x);else{if(d<=80&&!x.hint){x.hint=true;waudio();wtone(1174.66,AC?AC.currentTime+.02:0,.15,'triangle',.15);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}if(d<bd){bd=d;best=x}}});
  if(!wTreats.length||wTreats.every(x=>x.got))return;
- if(best){const br=wbear(p,best.p);$('#wnName').textContent=best.t.n;$('#wnDist').textContent=`${WDIR[Math.round(br/45)%8]}へ ${Math.round(bd)}m`;$('#warr').style.transform=`rotate(${br}deg)`}}
-function wCollect(x){if(x.got||!CW)return;x.got=true;x.mk.remove();wLeft();CW.got++;CW.treats[x.t.k]=(CW.treats[x.t.k]||0)+1;schedWalk(CW.id);
+ if(best){const br=wbear(p,best.p);$('#wnName').textContent=bd<=80?`もうすぐ！${best.t.n}`:best.t.n;$('#wnDist').textContent=`${WDIR[Math.round(br/45)%8]}へ あと${Math.max(0,Math.round(bd-pr))}m`;$('#warr').style.transform=`rotate(${br}deg)`}}
+function wCollect(x){if(x.got||!CW)return;x.got=true;x.mk.remove();x.rg&&x.rg.remove();wLeft();CW.got++;CW.treats[x.t.k]=(CW.treats[x.t.k]||0)+1;schedWalk(CW.id);
  fanfare(false);try{navigator.vibrate&&navigator.vibrate([80,40,120])}catch(e){}
  const names=CW.dogs.map(id=>D[id]&&D[id].profile.name).filter(Boolean).join('と'),all=wTreats.every(y=>y.got),here=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng]);
  wshow(`${wconf()}<div class="wbig">${wSvg(x.t,110)}</div><h3>おやつゲット！</h3><p>${esc(names||'わんこ')}は「${x.t.n}」を見つけた！<br><b>+${x.t.pt}pt</b></p><button type="button" class="btn" data-close>やったね</button>`,()=>{if(all&&here){wSpawn(here);wCheck(here);$('#wnName').textContent='新しいおやつが登場！'}wLvCheck()})}
 function wLvCheck(){const ups=CW?CW.dogs.filter(id=>LVX(dogStats(id).xp)>wLv0[id]):[];if(!ups.length)return;
  ups.forEach(id=>wLv0[id]=LVX(dogStats(id).xp));fanfare(true);
  wshow(`${wconf()}<img class="wdog" src="${esc(dogAv(ups[0]))}"${dogAvPid(ups[0])} alt="" style="border-radius:50%;width:110px;height:110px;object-fit:cover;margin-top:-70px;border:4px solid #fff"><h3>レベルアップ！</h3><p>${ups.map(id=>`${esc(D[id].profile.name||'')} は <b>Lv.${wLv0[id]}</b>`).join('<br>')} になった！</p><button type="button" class="btn" data-close>すごい！</button>`);hydrate()}
-function wTick(){if(!CW)return;CW.sec=(Date.now()-CW.start)/1000;const s=CW.sec;$('#wTime').textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;if(Math.floor(s)%30===0)schedWalk(CW.id)}
+function wTick(){if(!CW)return;CW.sec=(Date.now()-CW.start)/1000;if(!wSim&&wFix&&Date.now()-wFix>20000)$('#wgps').textContent='GPSが止まっています。画面をつけたままにしてね';const s=CW.sec;$('#wTime').textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;if(Math.floor(s)%30===0)schedWalk(CW.id)}
 function wStopSim(){if(wSim){clearInterval(wSim);wSim=null;$('#wsimB').textContent='テスト歩行 OFF'}}
 function stopWalk(){if(!CW)return;if(wWatch!==null)navigator.geolocation.clearWatch(wWatch);wWatch=null;clearInterval(wTimer);wStopSim();try{wLock&&wLock.release()}catch(e){}
  CW.sec=Math.round((Date.now()-CW.start)/1000);CW.m=Math.round(CW.m);CW.status='done';const w=CW;schedWalk(w.id);
@@ -1008,6 +1009,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='grf'){GRF=b.dataset.k;renderAll()}
  else if(a==='wstart'){wPick()}
  else if(a==='wstop'){stopWalk()}
+ else if(a==='wrespawn'){const p=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng]);if(p){wSpawn(p);wCheck(p);$('#wnName').textContent='おやつを置き直したよ'}}
  else if(a==='wcenter'){wFollow=true;if(wLast)WMAP.setView(wLast,Math.max(WMAP.getZoom(),16))}
  else if(a==='wnear'){waudio();const p=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng]);if(!p)return;let best=null,bd=1e9;wTreats.forEach(x=>{if(!x.got){const d=wdist(p,x.p);if(d<bd){bd=d;best=x}}});if(best)wCollect(best)}
  else if(a==='wsim'){if(wSim){wStopSim();return}wSimPos=wLast||(wMe&&[wMe.getLatLng().lat,wMe.getLatLng().lng])||[34.4893,135.5968];b.textContent='テスト歩行 ON';wSim=setInterval(()=>{const t=wTreats.find(x=>!x.got),deg=t?wbear(wSimPos,t.p):Math.random()*360;wSimPos=woff(wSimPos,8,deg+(Math.random()*20-10));wPos(wSimPos,null)},800)}
